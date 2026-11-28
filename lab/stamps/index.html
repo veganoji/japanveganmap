@@ -17,13 +17,15 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper) url(/images/scene/page-wash-portrait.webp) center top/100% auto repeat-y;color:var(--ink);font:500 16px/1.5 'Noto Sans JP',sans-serif;-webkit-tap-highlight-color:transparent;padding-bottom:110px;overflow-x:hidden}
 button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+a{color:inherit}
 button{cursor:pointer;border:0;background:none}
 img{display:block}
 .wrap{max-width:520px;margin:0 auto;padding:0 16px}
 .r{font-family:var(--round);font-weight:900}
 
 /* ── sky header ───────────────────────────── */
-.sky{position:relative;height:300px;background:url(/images/scene/hero-sky.webp) center/cover;overflow:hidden;border-radius:0 0 34px 34px}
+.sky{position:relative;height:262px;background:url(/images/scene/hero-sky.webp) center/cover;overflow:hidden;border-radius:0 0 34px 34px}
 .cloud{position:absolute;opacity:.95;pointer-events:none;animation:drift 38s linear infinite}
 .cloud.a{width:150px;top:26px;left:-160px}
 .cloud.b{width:110px;top:84px;left:-120px;animation-duration:52s;animation-delay:-20s;opacity:.8}
@@ -31,8 +33,8 @@ img{display:block}
 .hills{position:absolute;left:-10%;right:-10%;bottom:-8px;height:96px;background:url(/images/scene/hero-hills.webp) center bottom/auto 100% repeat-x}
 .title{position:absolute;left:18px;top:22px;z-index:2}
 .title h1{font:900 30px/1.1 var(--round);color:var(--royal);text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
-.title p{font:900 13px/1 var(--round);color:var(--gold-deep);letter-spacing:.14em;margin-top:6px}
-.oji{position:absolute;right:10px;bottom:22px;height:205px;z-index:2;transform-origin:50% 100%;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(80,50,10,.2))}
+.title p{font:900 15px/1 var(--round);color:var(--gold-deep);letter-spacing:.06em;margin-top:8px;text-shadow:0 1px 0 #fff}
+.oji{position:absolute;right:10px;bottom:22px;height:186px;z-index:2;transform-origin:50% 100%;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(80,50,10,.2))}
 .oji.jump{animation:jump .7s var(--ease)}
 .oji{cursor:pointer}
 .oji.tilt{animation:tilt .9s var(--ease)}
@@ -40,7 +42,7 @@ img{display:block}
 .score .sc{animation:rise .55s var(--ease) both}.score .sc:nth-child(2){animation-delay:.07s}.score .sc:nth-child(3){animation-delay:.14s}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @keyframes jump{0%{transform:scale(1,1)}25%{transform:scale(1.08,.9)}55%{transform:translateY(-34px) scale(.96,1.06)}100%{transform:none}}
-.bubble{position:absolute;right:150px;bottom:150px;z-index:3;background:#fff;border-radius:18px;padding:8px 14px;font:900 16px/1.3 var(--round);box-shadow:0 6px 18px -8px rgba(80,50,10,.35);transform-origin:100% 100%;animation:pop .5s var(--ease) both}
+.bubble{position:absolute;right:138px;bottom:128px;z-index:3;background:#fff;border-radius:18px;padding:8px 14px;font:900 16px/1.3 var(--round);box-shadow:0 6px 18px -8px rgba(80,50,10,.35);transform-origin:100% 100%;animation:pop .5s var(--ease) both}
 .bubble::after{content:"";position:absolute;right:-6px;bottom:10px;border:8px solid transparent;border-left-color:#fff}
 @keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
 
@@ -49,7 +51,7 @@ img{display:block}
 .sc{background:rgba(255,253,248,.94);backdrop-filter:blur(6px);border-radius:20px;padding:10px 4px 8px;text-align:center;box-shadow:0 10px 24px -14px rgba(80,50,10,.45)}
 .sc b{display:block;font:900 32px/1.05 var(--round);color:var(--royal);font-variant-numeric:tabular-nums}
 .sc:nth-child(2) b{color:var(--leaf-deep)} .sc:nth-child(3) b{color:var(--gold-deep)}
-.sc span{font-size:12px;font-weight:700;color:var(--muted)}
+.sc span{font-size:13px;font-weight:700;color:var(--muted)}
 .flip{animation:tick .5s var(--ease)}
 @keyframes tick{0%{transform:translateY(-40%) scale(1.3);opacity:.2}100%{transform:none;opacity:1}}
 .rank{display:flex;align-items:center;gap:14px;margin:12px 0 0;background:rgba(255,253,248,.95);border-radius:24px;padding:14px 16px 16px;box-shadow:0 10px 24px -14px rgba(80,50,10,.45);animation:rise .6s .15s var(--ease) both}
@@ -62,7 +64,7 @@ img{display:block}
 @keyframes rankup{0%{transform:scale(1)}30%{transform:scale(1.35) rotate(-14deg)}60%{transform:scale(.92) rotate(8deg)}100%{transform:none}}
 .rk{flex:1;min-width:0}
 .rtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.rtop small{display:block;font:900 11px/1 var(--round);letter-spacing:.18em;color:var(--gold-deep);margin-bottom:3px}
+.rtop small{display:block;font:900 13px/1 var(--round);letter-spacing:.08em;color:var(--gold-deep);margin-bottom:3px}
 .rtop b{font:900 28px/1.05 var(--round);color:var(--night);white-space:nowrap}
 .rtop .next{font:900 17px/1 var(--round);color:var(--royal);white-space:nowrap}
 .bar{position:relative;height:18px;border-radius:999px;background:var(--cream2);margin:10px 14px 0 0;box-shadow:inset 0 2px 4px rgba(80,50,10,.18)}
@@ -71,7 +73,7 @@ img{display:block}
 @keyframes sweep{0%,35%{background-position:140% 0}100%{background-position:-60% 0}}
 .goal{position:absolute;right:-14px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--white);box-shadow:0 0 0 3px var(--gold),0 4px 8px -3px rgba(80,50,10,.4);display:grid;place-items:center;font-size:15px;animation:goal 2.2s ease-in-out infinite}
 @keyframes goal{50%{transform:scale(1.12)}}
-.nextname{display:block;text-align:right;margin:8px 14px 0 0;font:900 13px/1 var(--round);color:var(--muted)}
+.nextname{display:block;text-align:right;margin:8px 14px 0 0;font:900 14px/1 var(--round);color:var(--muted)}
 .nextname b{color:var(--gold-deep)}
 
 /* ── search ───────────────────────────── */
@@ -97,11 +99,44 @@ img{display:block}
 @keyframes cascade{0%{transform:translateY(18px) scale(.92);opacity:0}100%{transform:none;opacity:1}}
 .res img{width:48px;height:48px;flex:none}
 .res b{display:block;font-size:16px;line-height:1.3}
-.res small{display:block;font-size:13px;color:var(--muted)}
+.res small{display:block;font-size:14px;color:var(--muted)}
+.res span:not(.ck){min-width:0}
 .res .ck{margin-left:auto;width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;background:var(--cream)}
 .res.done .ck{background:var(--royal);color:#fff}
 .res.gold .ck{background:var(--gold);color:#fff}
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
+
+/* ── how to play ───────────────────────────── */
+.how{margin-top:12px;background:rgba(255,253,248,.95);border-radius:24px;box-shadow:0 10px 24px -14px rgba(80,50,10,.45);animation:rise .6s .22s var(--ease) both}
+.how summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font:900 19px/1.2 var(--round);cursor:pointer}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"＋";width:30px;height:30px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:16px;color:var(--gold-deep)}
+.how[open] summary::after{content:"－"}
+.steps{list-style:none;margin:0;padding:0 14px 6px;display:grid;gap:8px}
+.steps li{display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:18px;padding:10px 14px 10px 10px}
+.steps i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;font:900 22px/1 var(--round);font-style:normal}
+.steps li:nth-child(2) i{background:var(--leaf-deep)}.steps li:nth-child(3) i{background:var(--gold)}
+.steps b{display:block;font:900 18px/1.3 var(--round)}
+.steps span span{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.pts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;padding:8px 14px 16px;font:900 14px/1 var(--round);color:var(--gold-deep)}
+.pts span{background:#FBF0CF;border-radius:999px;padding:7px 12px}
+
+/* ── results head / more ───────────────────────────── */
+.chip.ar{padding:10px 14px}
+.chip.ar small{font:700 13px/1 'Noto Sans JP',sans-serif;color:var(--muted)}
+.chip.ar.on small{color:rgba(255,255,255,.85)}
+.rh{display:flex;align-items:baseline;gap:8px;margin:4px 2px 8px;font:900 20px/1.2 var(--round)}
+.rh span{font:700 15px/1 'Noto Sans JP',sans-serif;color:var(--muted)}
+.more{display:block;width:100%;margin:2px 0 6px;padding:14px;border-radius:18px;background:var(--cream);font:900 16px/1 var(--round);color:var(--gold-deep)}
+.more:active{transform:scale(.97)}
+.none{text-align:center;color:var(--muted);padding:12px;font:900 16px/1.5 var(--round)}
+
+/* ── saved on this phone ───────────────────────────── */
+.keep{background:rgba(255,253,248,.95);border-radius:24px;padding:18px;box-shadow:0 0 0 2px var(--line)}
+.keep p{font-size:15px;line-height:1.7;font-weight:700;color:var(--ink)}
+.keep .row{display:flex;gap:10px;margin-top:14px}
+.keep .btn{font-size:16px;padding:13px 10px}
+.home{display:block;text-align:center;margin:26px 0 8px;font:900 16px/1 var(--round);color:var(--muted)}
 
 /* ── sections ───────────────────────────── */
 .sec{margin-top:28px}
@@ -123,7 +158,8 @@ img{display:block}
 .sec.in .page{animation:turn .9s cubic-bezier(.2,.8,.2,1) both}
 .page::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px)}
 @keyframes turn{from{transform:perspective(900px) rotateY(-70deg);opacity:0}}
-.book{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
+.book{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 10px;padding-bottom:6px}
+.first{margin-top:16px;text-align:center;font:900 16px/1.5 var(--round);color:var(--muted)}
 .st{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;animation:land .5s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
 @keyframes land{0%{transform:scale(1.6) rotate(-20deg);opacity:0}100%{transform:rotate(var(--r));opacity:1}}
 .st{transform:rotate(var(--r))}
@@ -133,7 +169,7 @@ img{display:block}
 .st .ph img{width:100%;height:100%;object-fit:cover}
 .st .ic{width:56%;position:relative}
 .st.gold.has-ph .ic{display:none}
-.st .nm{position:absolute;left:-4px;right:-4px;bottom:-12px;text-align:center;font:900 11px/1.15 var(--round);color:var(--royal);background:var(--white);border-radius:8px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px -3px rgba(0,0,0,.3)}
+.st .nm{position:absolute;left:-4px;right:-4px;bottom:-14px;text-align:center;font:900 13px/1.2 var(--round);color:var(--royal);background:var(--white);border-radius:8px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px -3px rgba(0,0,0,.3)}
 .st.gold .nm{color:var(--gold-deep)}
 .st.gold::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%) 0 0/250% 100%;animation:shine 3.5s ease-in-out infinite;mix-blend-mode:soft-light}
 @keyframes shine{0%,60%{background-position:150% 0}100%{background-position:-60% 0}}
@@ -146,20 +182,24 @@ img{display:block}
 @keyframes slam{0%{transform:scale(2.4) rotate(-30deg);opacity:0}60%{transform:scale(.9) rotate(var(--r));opacity:1}100%{transform:rotate(var(--r))}}
 
 /* tile map of Japan */
-.jp{position:relative;display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(12,1fr);gap:3px;aspect-ratio:13/12;background:rgba(255,253,248,.6);border-radius:22px;padding:10px}
-.tile{border-radius:7px;background:var(--cream2);display:grid;place-items:center;font:900 9.5px/1 var(--round);color:#BCA67F;position:relative;transition:background .4s,color .4s}
+.jp{position:relative;display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(12,1fr);gap:2px;aspect-ratio:13/12;background:rgba(255,253,248,.6);border-radius:22px;padding:4px;margin:0 -12px}
+.tile{border-radius:7px;background:var(--cream2);display:grid;place-items:center;padding:0;font:900 clamp(13px,3.45vw,15px)/1 var(--round);letter-spacing:-.08em;color:#8F7A52;position:relative;transition:background .4s,color .4s}
+.tile:active{transform:scale(.88)}
+@media (max-width:345px){.tile{font-size:12px}}
+.tile.sel{box-shadow:0 0 0 3px var(--royal);z-index:1}
 .tile.on{background:var(--leaf);color:#fff}
 .tile.on.lots{background:var(--leaf-deep)}
 .tile.pop{animation:tpop .7s var(--ease)}
 .tile.pop::after{content:"";position:absolute;inset:-4px;border-radius:10px;border:3px solid var(--gold);animation:ring .8s ease-out forwards}
 @keyframes tpop{40%{transform:scale(1.7);z-index:2}}
 @keyframes ring{to{inset:-16px;opacity:0}}
-.jp .cap{position:absolute;left:14px;top:12px;font:900 30px/1 var(--round);color:var(--leaf-deep)}
-.jp .cap small{font-size:15px;color:var(--muted)}
+.jp .cap{position:absolute;left:14px;top:12px;font:900 34px/1 var(--round);color:var(--leaf-deep)}
+.jp .cap small{font-size:17px;color:var(--muted)}
+.jpcap{margin-top:10px;text-align:center;font:900 15px/1.4 var(--round);color:var(--muted)}
 
 /* badges */
 .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.bd{text-align:center;font:900 11px/1.2 var(--round);color:var(--muted)}
+.bd{text-align:center;font:900 13px/1.25 var(--round);color:var(--muted);padding:0}
 .bd i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 5px;border-radius:50%;background:var(--cream2);font-style:normal;font-size:26px;filter:grayscale(1);opacity:.55;transition:.4s}
 .bd.got{color:var(--ink)}
 .bd.got i{filter:none;opacity:1;background:radial-gradient(circle at 35% 30%,#FFF3C4,var(--gold-soft) 60%,var(--gold));box-shadow:0 6px 14px -6px var(--gold-deep)}
@@ -187,8 +227,8 @@ img{display:block}
 .sheet.open{opacity:1;pointer-events:auto}
 .panel{position:relative;width:100%;max-width:520px;background:var(--paper) url(/images/scene/page-wash-portrait.webp) center/cover;border-radius:30px 30px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .28s cubic-bezier(.5,0,.75,0);max-height:94vh;overflow:auto}
 .sheet.open .panel{transform:none;transition:transform .6s cubic-bezier(.25,1.35,.45,1)}
-.sheet.open .shop,.sheet.open .stage,.sheet.open .acts,.sheet.open .link{animation:rise .5s var(--ease) both}
-.sheet.open .shop{animation-delay:.12s}.sheet.open .stage{animation-delay:.2s}.sheet.open .acts{animation-delay:.28s}.sheet.open .link{animation-delay:.34s}
+.sheet.open .shop,.sheet.open .stage,.sheet.open .acts,.sheet.open .links{animation:rise .5s var(--ease) both}
+.sheet.open .shop{animation-delay:.12s}.sheet.open .stage{animation-delay:.2s}.sheet.open .acts{animation-delay:.28s}.sheet.open .links{animation-delay:.34s}
 .sheet.open .slot:not(.stamped) .hint img{animation:hintbob 1.6s ease-in-out infinite}
 @keyframes hintbob{50%{transform:translateY(-6px) rotate(-6deg)}}
 .slot:not(.stamped){animation:slotpulse 2.4s ease-in-out infinite}
@@ -199,7 +239,7 @@ img{display:block}
 .shop{display:flex;align-items:center;gap:12px;padding-right:40px}
 .shop img{width:58px;height:58px;flex:none}
 .shop b{display:block;font:900 20px/1.25 var(--round)}
-.shop small{color:var(--muted);font-size:13px;font-weight:700}
+.shop small{color:var(--muted);font-size:14px;font-weight:700}
 .stage{position:relative;height:250px;display:grid;place-items:center;margin:4px 0}
 .slot{position:relative;width:212px;height:212px;border-radius:50%;display:grid;place-items:center;border:3px dashed var(--cream2);transition:border-color .3s}
 .slot .hint{font:900 16px/1.3 var(--round);color:#C9B48C;text-align:center}
@@ -212,7 +252,7 @@ img{display:block}
 .big{position:absolute;inset:0;border-radius:50%;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--royal);border:7px double var(--royal);background:radial-gradient(rgba(255,253,248,.55),rgba(255,253,248,.2));mix-blend-mode:multiply}
 .big img{width:78px}
 .big b{font:900 30px/1.05 var(--round);margin-top:2px}
-.big small{font:900 12px/1.2 var(--round);margin-top:4px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big small{font:900 13px/1.2 var(--round);margin-top:4px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .big.gold{color:var(--gold-deep);border-color:var(--gold-deep)}
 .slot.stamped .big{display:flex;transform:rotate(-9deg)}
 .slot.has-ph .big{mix-blend-mode:normal;background:radial-gradient(circle,rgba(255,253,248,.88) 38%,rgba(255,253,248,.25) 72%)}
@@ -231,17 +271,15 @@ img{display:block}
 .mini-oji{position:absolute;right:-6px;bottom:-4px;height:120px;transform:translateX(130%);transition:transform .5s var(--ease)}
 .mini-oji.in{transform:none}
 .acts{display:flex;gap:10px}
-.cam{flex:0 0 auto;width:96px;flex-direction:column;gap:2px;padding:10px 8px;font-size:13px}
-.cam input{display:none}
+#actsDone{flex-wrap:wrap;gap:12px 10px}
+#goldBtn{flex:1 1 100%}
+.cam{flex:0 0 auto;width:100px;flex-direction:column;gap:3px;padding:10px 8px;font-size:15px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .cam .e{font-size:28px;line-height:1}
-.ok{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 2px;font:900 15px/1 var(--round);color:var(--ink);cursor:pointer}
-.ok input{position:absolute;opacity:0;pointer-events:none}
-.ok .sw{width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;transition:background .25s;flex:none}
-.ok .sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
-.ok input:checked+.sw{background:var(--leaf)}
-.ok input:checked+.sw::after{transform:translateX(20px)}
-.ok[hidden]{display:none}
-.link{display:block;text-align:center;margin-top:12px;font-weight:700;font-size:14px;color:var(--muted)}
+.tip{margin:0 0 12px;text-align:center;font:900 16px/1.4 var(--round);color:var(--muted)}
+.links{display:flex;justify-content:center;gap:22px;margin-top:14px}
+.links a,.links button{font:700 15px/1.3 'Noto Sans JP',sans-serif;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+.links .warn{color:var(--royal);font-weight:900}
 
 .toast{position:fixed;left:50%;top:14px;z-index:40;transform:translate(-50%,-220%);background:var(--night);color:#fff;padding:12px 20px;border-radius:999px;font:900 16px/1.2 var(--round);transition:transform .45s var(--ease);white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
 .toast.show{transform:translate(-50%,0)}
@@ -253,7 +291,7 @@ img{display:block}
 <header class="sky">
   <img class="cloud a" src="/images/scene/hero-cloud1.webp" alt="">
   <img class="cloud b" src="/images/scene/hero-cloud2.webp" alt="">
-  <div class="title"><h1>王子スタンプ帳</h1><p>VEGAN STAMP BOOK</p></div>
+  <div class="title"><h1>王子スタンプ帳</h1><p>行ったお店に、ポン！</p></div>
   <div class="bubble" id="bubble">どこ行った？</div>
   <img class="oji" id="oji" src="/images/oji2/oji-happy.webp" alt="ビーガン王子">
   <div class="hills"></div>
@@ -263,24 +301,42 @@ img{display:block}
   <div class="score">
     <div class="sc"><b id="sN">0</b><span>スタンプ</span></div>
     <div class="sc"><b id="sP">0</b><span>都道府県</span></div>
-    <div class="sc"><b id="sPt">0</b><span>pt</span></div>
+    <div class="sc"><b id="sPt">0</b><span>ポイント</span></div>
   </div>
   <div class="rank">
     <div class="crest" id="crest"><img src="/images/brand/leaf-crown-sm.png" alt=""></div>
     <div class="rk">
-      <div class="rtop"><span><small>RANK</small><b id="rankName">見習い</b></span><span class="next" id="rankNext"></span></div>
+      <div class="rtop"><span><small>ランク</small><b id="rankName">見習い</b></span><span class="next" id="rankNext"></span></div>
       <div class="bar"><i id="rankBar"></i><span class="goal">👑</span></div>
       <span class="nextname" id="nextName"></span>
     </div>
   </div>
 
+  <details class="how" id="how">
+    <summary>あそびかた</summary>
+    <ol class="steps">
+      <li><i>1</i><span><b>お店をえらぶ</b><span>エリアか名前でさがす</span></span></li>
+      <li><i>2</i><span><b>行ったら「ポン！」</b><span>スタンプが1こ たまる</span></span></li>
+      <li><i>3</i><span><b>写真で金スタンプ</b><span>ごはんの写真をつけよう</span></span></li>
+    </ol>
+    <div class="pts"><span>スタンプ 10pt</span><span>写真 +20pt</span><span>はじめての県 +50pt</span></div>
+  </details>
+
+  <div id="find"></div>
   <div class="search"><label><input id="q" type="search" placeholder="お店・エリアをさがす" autocomplete="off" enterkeyhint="search"><span class="go"><img src="/images/menu2/pin.webp" alt=""></span></label></div>
-  <div class="chips" id="chips"></div>
+  <div class="chips" id="areas" aria-label="エリア"></div>
+  <div class="chips" id="chips" aria-label="ジャンル"></div>
   <div class="results" id="results"></div>
 
-  <section class="sec" id="secBook"><h2>スタンプ帳 <small id="bookN"></small></h2><div class="page"><div class="book" id="book"></div></div></section>
-  <section class="sec"><h2>全国マップ</h2><div class="jp" id="jp"></div></section>
+  <section class="sec" id="secBook"><h2>スタンプ帳 <small id="bookN"></small></h2><div class="page"><div class="book" id="book"></div><p class="first" id="first" hidden>お店をえらんで、<br>さいしょのスタンプを押そう！</p></div></section>
+  <section class="sec"><h2>全国マップ</h2><div class="jp" id="jp"></div><p class="jpcap" id="jpCap">県をタップすると、お店が出ます</p></section>
   <section class="sec"><h2>バッジ</h2><div class="badges" id="badges"></div></section>
+  <section class="sec"><h2>スタンプの保存</h2><div class="keep">
+    <p>スタンプと写真は、このスマホのブラウザの中だけに保存されます（ログイン不要）。機種変更やデータの削除で消えるので、ときどきバックアップを。</p>
+    <div class="row"><button class="btn light" id="backupBtn" type="button">バックアップ</button><label class="btn light" for="restore">もどす</label></div>
+    <input class="vh" type="file" id="restore" accept="application/json,.json">
+  </div></section>
+  <a class="home" href="/">← 日本ビーガンマップへ</a>
 </main>
 
 <div class="dock"><div class="wrap">
@@ -300,12 +356,17 @@ img{display:block}
     <span class="plus" id="plus"></span>
     <img class="mini-oji" id="miniOji" src="/images/oji2/oji-excited.webp" alt="">
   </div>
-  <div class="acts" id="acts">
-    <label class="btn light cam" id="camBtn"><span class="e">📷</span>写真<input type="file" id="file" accept="image/*"></label>
+  <p class="tip" id="tip"></p>
+  <div class="acts" id="actsNew">
+    <label class="btn light cam" for="file"><span class="e">📷</span>写真</label>
     <button class="btn" id="stampBtn" type="button">ポン！</button>
   </div>
-  <label class="ok" id="okRow" hidden><input type="checkbox" id="consent"><span class="sw"></span>写真をサイトで使ってOK</label>
-  <a class="link" id="shopLink" href="#" target="_blank" rel="noopener">お店のページ ↗</a>
+  <div class="acts" id="actsDone" hidden>
+    <label class="btn gold" id="goldBtn" for="file">📷 写真で金スタンプ</label>
+    <button class="btn light" id="doneBtn" type="button">スタンプ帳へ</button>
+  </div>
+  <input class="vh" type="file" id="file" accept="image/*">
+  <div class="links"><a id="shopLink" href="#" target="_blank" rel="noopener">お店のページ ↗</a><button id="delBtn" type="button" hidden>スタンプを消す</button></div>
 </div></div>
 
 <div class="toast" id="toast"></div>
@@ -328,13 +389,23 @@ const KEY='ojiStamps:v1';
 const $=(id)=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=(s)=>String(s??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.stamps?d:{stamps:{}}}catch(e){return{stamps:{}}}};
+const NAME=(p)=>p==='北海道'?p:p.replace(/[都府県]$/,'');
+// stamps live only in this browser; everything read back (storage or a backup file) goes through clean()
+function clean(raw){const out={};if(!raw||typeof raw!=='object')return out;
+  for(const[k,v]of Object.entries(raw)){if(!/^[a-z0-9-]{1,120}$/.test(k)||!v||typeof v!=='object')continue;
+    const th=typeof v.thumb==='string'&&v.thumb.length<300000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v.thumb)?v.thumb:null;
+    out[k]={t:Number(v.t)||Date.now(),name:String(v.name||'').slice(0,120),pref:PREFS.includes(v.pref)?v.pref:'',full:!!v.full,type:ICONS.has(v.type)?v.type:'',photo:!!v.photo,thumb:th}}
+  return out}
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return{stamps:clean(d&&d.stamps),area:d&&PREFS.includes(d.area)?d.area:(d&&d.area===''?'':null)}}catch(e){return{stamps:{},area:null}}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){toast('保存できませんでした');return false}};
 const prefOf=(a)=>((a||'').match(/^(北海道|東京都|京都府|大阪府|.{2,3}?県)/)||[])[1]||'';
-let data=load(),shops=[],bySlug=new Map(),cur=null,pendingPhoto=null,last={};
+let data=load(),shops=[],bySlug=new Map(),prefTotal={},cur=null,pendingPhoto=null,last={},genre='',limit=5;
+// first visit starts in Tokyo (most shops); afterwards the last area chosen, or where the last stamp was
+if(data.area===null){const l=Object.values(data.stamps).sort((a,b)=>b.t-a.t)[0];data.area=l?l.pref:'東京都'}
 
 function points(){let p=0;const seen=new Set();for(const s of Object.values(data.stamps).sort((a,b)=>a.t-b.t)){p+=10;if(s.photo)p+=20;if(s.pref&&!seen.has(s.pref)){seen.add(s.pref);p+=50}}return p}
 function setNum(id,v){const el=$(id);if(String(el.textContent)===String(v))return;el.textContent=v;if(!reduce&&last[id]!==undefined){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')}last[id]=v}
+let BADGES=[];
 function render(newSlug,newPref){
   const st=Object.entries(data.stamps).sort((a,b)=>b[1].t-a[1].t);
   const prefCount={};for(const[,s]of st)if(s.pref)prefCount[s.pref]=(prefCount[s.pref]||0)+1;
@@ -346,65 +417,91 @@ function render(newSlug,newPref){
   last.rank=i;
   if(RANKS[i+1]){const a=RANKS[i][0],b=RANKS[i+1][0];$('rankNext').textContent=`あと${b-pt}pt`;$('nextName').innerHTML=`つぎは <b>${RANKS[i+1][1]}</b>`;requestAnimationFrame(()=>$('rankBar').style.width=Math.max(6,Math.round((pt-a)/(b-a)*100))+'%')}
   else{$('rankNext').textContent='MAX';$('nextName').textContent='';$('rankBar').style.width='100%'}
-  $('bookN').textContent=st.length?`${st.length}こ`:'';
-  const cells=st.map(([slug,s],k)=>{const r=((k*37)%15)-7;return `<button type="button" class="st ${s.photo?'gold':''} ${s.thumb?'has-ph':''} ${slug===newSlug?'new':''}" style="--r:${r}deg;--i:${k}" data-slug="${esc(slug)}"><span class="ring"></span>${s.thumb?`<span class="ph"><img src="${s.thumb}" alt=""></span>`:''}<img class="ic" src="${icon(s.type,s.full)}" alt=""><span class="nm">${esc(s.name)}</span></button>`});
-  const empties=Math.max(6-st.length,(3-st.length%3)%3);
+  if(last.how===undefined){$('how').open=!st.length;last.how=1}
+  $('bookN').textContent=st.length?`${st.length}こ`:'';$('first').hidden=!!st.length;
+  const cells=st.map(([slug,s],k)=>{const r=((k*37)%15)-7;return `<button type="button" class="st ${s.photo?'gold':''} ${s.thumb?'has-ph':''} ${slug===newSlug?'new':''}" style="--r:${r}deg;--i:${Math.min(k,12)}" data-slug="${esc(slug)}"><span class="ring"></span>${s.thumb?`<span class="ph"><img src="${esc(s.thumb)}" alt=""></span>`:''}<img class="ic" src="${icon(s.type,s.full)}" alt=""><span class="nm">${esc(s.name)}</span></button>`});
+  const empties=st.length?(3-st.length%3)%3:3;
   for(let k=0;k<empties;k++)cells.push(`<div class="st empty" style="--i:${k}"><img src="/images/brand/leaf-crown-sm.png" alt=""></div>`);
   $('book').innerHTML=cells.join('');
-  $('jp').innerHTML=`<div class="cap">${nPref}<small> / 47</small></div>`+PREFS.map(p=>{const[c,r]=TILE[p];const n=prefCount[p]||0;return `<div class="tile ${n?'on':''} ${n>=5?'lots':''} ${p===newPref?'pop':''}" style="grid-column:${c+1};grid-row:${r+1};--d:${(12-c)+r}" title="${p} ${n}">${SHORT(p)}</div>`}).join('');
+  $('jp').innerHTML=`<div class="cap">${nPref}<small> / 47</small></div>`+PREFS.map(p=>{const[c,r]=TILE[p];const n=prefCount[p]||0;return `<button type="button" class="tile ${n?'on':''} ${n>=5?'lots':''} ${p===newPref?'pop':''} ${p===data.area?'sel':''}" style="grid-column:${c+1};grid-row:${r+1};--d:${(12-c)+r}" data-pref="${p}" aria-label="${p} スタンプ${n}こ">${SHORT(p)}</button>`}).join('');
   const nFull=st.filter(([,s])=>s.full).length,nPh=st.filter(([,s])=>s.photo).length;
-  const B=[['🌱','はじめて',st.length>=1],['🍽️','5軒',st.length>=5],['🌿','完全5軒',nFull>=5],['📷','写真3枚',nPh>=3],['🗾','3県',nPref>=3],['🚄','10県',nPref>=10],['👑','50軒',st.length>=50],['🏯','全国',nPref>=47]];
-  $('badges').innerHTML=B.map(([e,n,g],k)=>`<div class="bd ${g?'got':''}" style="--i:${k}"><i>${e}</i>${n}</div>`).join('');
+  BADGES=[['🌱','はじめて','スタンプを1こ押す',st.length,1],['🍽️','5軒','5軒でスタンプ',st.length,5],['🌿','完全5軒','完全ヴィーガンのお店 5軒',nFull,5],['📷','写真3枚','写真つきスタンプ 3こ',nPh,3],['🗾','3県','3つの都道府県',nPref,3],['🚄','10県','10の都道府県',nPref,10],['👑','50軒','50軒でスタンプ',st.length,50],['🏯','全国','47都道府県ぜんぶ',nPref,47]];
+  $('badges').innerHTML=BADGES.map(([e,n,,v,g],k)=>`<button type="button" class="bd ${v>=g?'got':''}" style="--i:${k}" data-k="${k}"><i>${e}</i>${n}</button>`).join('');
   search();
 }
-function search(){
-  const q=$('q').value.trim().toLowerCase();
-  if(!q){$('results').innerHTML='';return}
-  const words=q.split(/\s+/),hit=[];
-  for(const s of shops){const hay=(s[1]+' '+s[2]+' '+s[3]+' '+s[4]+' '+(KW[s[6]]||'')+(s[5]?' 完全ヴィーガン':'')).toLowerCase();if(words.every(w=>hay.includes(w))){hit.push(s);if(hit.length>=10)break}}
-  $('results').innerHTML=hit.length?hit.map((s,k)=>{const d=data.stamps[s[0]];return `<button type="button" class="res ${d?'done':''} ${d&&d.photo?'gold':''}" style="--i:${k}" data-slug="${esc(s[0])}"><img src="${icon(s[6],s[5])}" alt=""><span><b>${esc(s[1])}</b><small>${s[5]?'🌿':'🌱'} ${esc(s[3])}</small></span><span class="ck">${d?'✓':'＋'}</span></button>`}).join(''):(shops.length?'<p style="text-align:center;color:var(--muted);padding:10px">見つからない…</p>':'');
+function hits(){
+  const q=$('q').value.trim().toLowerCase(),words=q?q.split(/\s+/):[];
+  if(genre)words.push(genre);
+  if(!words.length&&!data.area)return null;
+  const out=[];
+  for(const s of shops){if(!q&&data.area&&s.pref!==data.area)continue;if(words.every(w=>s.hay.includes(w)))out.push(s)}
+  return out.sort((a,b)=>b.full-a.full);
 }
-function setPhoto(url){pendingPhoto=url;$('slot').classList.toggle('has-ph',!!url);if(url)$('phImg').src=url;$('okRow').hidden=!url;$('stampBtn').textContent=url?'金スタンプ！':'ポン！';$('stampBtn').classList.toggle('gold',!!url)}
+function search(){
+  const box=$('results');if(!shops.length){box.innerHTML='';return}
+  const hit=hits(),q=$('q').value.trim();
+  if(!hit){box.innerHTML='<p class="none">エリアをえらぶか、<br>お店の名前でさがそう</p>';return}
+  const where=q?`「${esc(q)}」`:esc(data.area||'全国');
+  const head=`<div class="rh"><b>${where}</b><span>${q&&!genre?'全国 ':''}${hit.length}軒</span></div>`;
+  if(!hit.length){box.innerHTML=head+'<p class="none">見つからない…</p>';return}
+  box.innerHTML=head+hit.slice(0,limit).map((s,k)=>{const d=data.stamps[s.slug];return `<button type="button" class="res ${d?'done':''} ${d&&d.photo?'gold':''}" style="--i:${Math.min(k,8)}" data-slug="${esc(s.slug)}"><img src="${icon(s.type,s.full)}" alt=""><span><b>${esc(s.name)}</b><small>${s.full?'🌿':'🌱'} ${esc(s.area)}</small></span><span class="ck">${d?'✓':'＋'}</span></button>`}).join('')
+    +(hit.length>limit?`<button type="button" class="more" id="more">もっと見る（あと${hit.length-limit}軒）</button>`:'');
+}
+function areaChips(){
+  const list=PREFS.filter(p=>prefTotal[p]).sort((a,b)=>prefTotal[b]-prefTotal[a]);
+  $('areas').innerHTML=list.map((p,i)=>`<button type="button" class="chip ar ${p===data.area?'on':''}" style="--i:${Math.min(i,8)}" data-pref="${p}">${NAME(p)}<small>${prefTotal[p]}</small></button>`).join('');
+}
+function setArea(p,scroll){
+  data.area=data.area===p&&!scroll?'':p;save();limit=5;$('q').value='';
+  document.querySelectorAll('#areas .chip').forEach(c=>{const on=c.dataset.pref===data.area;c.classList.toggle('on',on);if(on&&scroll)c.scrollIntoView({block:'nearest',inline:'center'})});
+  document.querySelectorAll('#jp .tile').forEach(t=>t.classList.toggle('sel',t.dataset.pref===data.area));
+  search();
+  if(scroll)$('find').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
+}
+function sheetState(hit){
+  const d=cur&&data.stamps[cur.slug],ph=(d&&d.thumb)||pendingPhoto;
+  $('slot').className='slot'+(d?' stamped':'')+(ph?' has-ph':'')+(hit?' hit':'');
+  if(ph)$('phImg').src=ph;
+  $('big').className='big'+(d&&d.photo?' gold':'');
+  $('actsNew').hidden=!!d;$('actsDone').hidden=!d;$('goldBtn').hidden=!!(d&&d.photo);
+  $('stampBtn').textContent=pendingPhoto?'金スタンプ！':'ポン！';$('stampBtn').classList.toggle('gold',!!pendingPhoto);
+  $('tip').textContent=d?(d.photo?'金スタンプ、ゲット！':'写真をつけると、金スタンプに。'):pendingPhoto?'写真はこのスマホの中だけに保存されます。':'お店に行ったら、ポン！';
+  const del=$('delBtn');del.hidden=!d;del.textContent='スタンプを消す';del.classList.remove('warn');
+}
 function open(slug){
-  const s=bySlug.get(slug);if(!s)return;cur=s;
-  const d=data.stamps[slug];
-  $('shIcon').src=icon(s[6],s[5]);$('shName').textContent=s[1];$('shArea').textContent=(s[5]?'🌿 完全ヴィーガン · ':'🌱 ヴィーガンあり · ')+s[3];
-  $('bigName').textContent=s[1];$('bigDate').textContent=new Date(d?d.t:Date.now()).toLocaleDateString('ja-JP');
-  $('file').value='';$('consent').checked=false;setPhoto(d&&d.thumb||null);$('okRow').hidden=true;
-  const slot=$('slot');slot.className='slot'+(d?' stamped':'')+(d&&d.thumb?' has-ph':'');$('big').className='big'+(d&&d.photo?' gold':'');
-  $('stage').classList.remove('hit');$('miniOji').classList.remove('in');
-  $('acts').style.display=d&&d.photo?'none':'flex';
-  $('stampBtn').textContent=d?'金スタンプにする':'ポン！';$('stampBtn').classList.toggle('gold',!!d);
-  $('camBtn').style.display='flex';
+  const s=bySlug.get(slug);if(!s){toast(data.stamps[slug]?'このお店は今マップにありません':'お店が見つかりませんでした');return}
+  cur=s;pendingPhoto=null;const d=data.stamps[slug];
+  $('shIcon').src=icon(s.type,s.full);$('shName').textContent=s.name;$('shArea').textContent=(s.full?'🌿 完全ヴィーガン · ':'🌱 ヴィーガンあり · ')+s.area;
+  $('bigName').textContent=s.name;$('bigDate').textContent=new Date(d?d.t:Date.now()).toLocaleDateString('ja-JP');
+  $('file').value='';$('stage').classList.remove('hit');$('miniOji').classList.remove('in');
   $('shopLink').href=`/shop/${encodeURIComponent(slug)}/`;
+  sheetState();
   $('sheet').classList.add('open');$('sheet').setAttribute('aria-hidden','false');
 }
 function close(){$('sheet').classList.remove('open');$('sheet').setAttribute('aria-hidden','true')}
 function thumbOf(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),m=360,r=Math.min(m/img.width,m/img.height,1);c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',.72))};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 function doStamp(){
-  if(!cur)return;const slug=cur[0],had=data.stamps[slug];
-  if(had&&had.photo)return;
-  if(had&&!pendingPhoto){$('file').click();return}
-  const pref=prefOf(cur[3]);const firstPref=!!pref&&!Object.values(data.stamps).some(s=>s.pref===pref);
+  if(!cur)return;const slug=cur.slug,had=data.stamps[slug];
+  if(had&&(had.photo||!pendingPhoto))return;
+  const pref=cur.pref,firstPref=!had&&!!pref&&!Object.values(data.stamps).some(s=>s.pref===pref);
   const gold=!!pendingPhoto;
-  data.stamps[slug]={t:had?.t||Date.now(),name:cur[1],pref,full:!!cur[5],type:cur[6]||'',photo:gold||!!had?.photo,thumb:pendingPhoto||had?.thumb||null,ok:$('consent').checked};
-  if(!save())return;
-  const slot=$('slot');slot.className='slot stamped hit'+(gold?' has-ph':'');$('big').className='big'+(gold?' gold':'');
+  data.stamps[slug]={t:had?had.t:Date.now(),name:cur.name,pref,full:!!cur.full,type:cur.type||'',photo:gold,thumb:pendingPhoto||null};
+  if(!save()){if(had)data.stamps[slug]=had;else delete data.stamps[slug];return}
+  pendingPhoto=null;sheetState(true);if(!had)$('how').open=false;
   const stg=$('stage');stg.classList.remove('hit');void stg.offsetWidth;stg.classList.add('hit');
   stg.querySelectorAll('.ink').forEach(e=>e.remove());
   for(let i=0;i<14;i++){const e=document.createElement('i');e.className='ink';const a=Math.random()*6.283,r=110+Math.random()*60;e.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--s:${6+Math.random()*12}px;--c:${gold?'var(--gold)':'var(--royal)'}`;stg.appendChild(e)}
-  const gain=(had?0:10)+(gold&&!had?.photo?20:0)+(firstPref&&!had?50:0);
+  const gain=(had?0:10)+(gold?20:0)+(firstPref?50:0);
   const pl=$('plus');pl.textContent='+'+gain+'pt';pl.className='plus'+(gold?' gold':'');void pl.offsetWidth;pl.classList.add('go');
   setTimeout(()=>$('miniOji').classList.add('in'),350);
   if(navigator.vibrate)navigator.vibrate([16,50,28]);
-  $('acts').style.display=gold?'none':'flex';$('okRow').hidden=true;
-  $('stampBtn').textContent='金スタンプにする';$('stampBtn').classList.add('gold');
   const oji=$('oji');oji.src=gold||firstPref?'/images/oji2/oji-excited.webp':'/images/oji2/oji-happy.webp';oji.classList.remove('jump');void oji.offsetWidth;oji.classList.add('jump');
-  const bub=$('bubble');bub.textContent=gold?'金スタンプ！':firstPref?`${pref==='北海道'?pref:pref.replace(/[都府県]$/,'')}デビュー！`:'ナイス！';bub.style.animation='none';void bub.offsetWidth;bub.style.animation='';
+  say(gold?'金スタンプ！':firstPref?`${NAME(pref)}デビュー！`:'ナイス！');
   toast(gold?`✨ 金スタンプ +${gain}pt`:firstPref?`🗾 ${pref} はじめて！ +${gain}pt`:`✅ +${gain}pt`);
   if(gold||firstPref)setTimeout(confetti,300);
   render(slug,firstPref?pref:null);
 }
+function say(t){const b=$('bubble');b.textContent=t;b.style.animation='none';void b.offsetWidth;b.style.animation=''}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
 function confetti(){if(reduce)return;const c=$('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
   const leaf=new Image();leaf.src='/images/menu2/leaf.webp';
@@ -437,32 +534,63 @@ async function share(){
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:'#王子スタンプ帳 #日本ビーガンマップ'});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='oji-stamps.png';a.click();
 }
-$('q').addEventListener('input',search);
-$('results').addEventListener('click',e=>{const b=e.target.closest('.res');if(b)open(b.dataset.slug)});
+// backup: a file the visitor keeps; nothing is sent anywhere
+async function backup(){
+  const n=Object.keys(data.stamps).length;if(!n){toast('まだスタンプがありません');return}
+  const blob=new Blob([JSON.stringify({app:'oji-stamps',v:1,saved:new Date().toISOString(),stamps:data.stamps})],{type:'application/json'});
+  const file=new File([blob],'oji-stamps-backup.json',{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();toast('バックアップを保存しました');
+}
+async function restore(file){
+  let got;try{got=clean(JSON.parse(await file.text()).stamps)}catch(e){got={}}
+  const keys=Object.keys(got);if(!keys.length){toast('バックアップを読み込めませんでした');return}
+  const before=JSON.stringify(data.stamps);
+  for(const k of keys){const a=data.stamps[k],b=got[k];data.stamps[k]=!a?b:{...a,t:Math.min(a.t,b.t),photo:a.photo||b.photo,thumb:a.thumb||b.thumb}}
+  if(!save()){data.stamps=JSON.parse(before);return}
+  render();toast(`${keys.length}このスタンプをもどしました`);
+}
+$('q').addEventListener('input',()=>{limit=5;search()});
+$('results').addEventListener('click',e=>{if(e.target.closest('#more')){limit+=10;search();return}const b=e.target.closest('.res');if(b)open(b.dataset.slug)});
 $('book').addEventListener('click',e=>{const b=e.target.closest('.st[data-slug]');if(b)open(b.dataset.slug)});
+$('areas').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)setArea(c.dataset.pref)});
+$('jp').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)setArea(t.dataset.pref,true)});
+$('badges').addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;const[,n,how,v,g]=BADGES[b.dataset.k];toast(v>=g?`🏅 ${n} ゲット済み`:`${how}（${Math.min(v,g)}/${g}）`)});
 $('closeBtn').onclick=close;$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('stampBtn').onclick=doStamp;
-$('slot').onclick=()=>{const d=cur&&data.stamps[cur[0]];if(!d||pendingPhoto)doStamp()};
+$('slot').onclick=()=>{if(cur&&!data.stamps[cur.slug])doStamp()};
+$('doneBtn').onclick=()=>{close();$('secBook').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})};
+$('delBtn').onclick=()=>{const b=$('delBtn');if(!cur||!data.stamps[cur.slug])return;
+  if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='もう一度タップで消す';clearTimeout(b.h);b.h=setTimeout(()=>{b.classList.remove('warn');b.textContent='スタンプを消す'},4000);return}
+  clearTimeout(b.h);const old=data.stamps[cur.slug];delete data.stamps[cur.slug];if(!save()){data.stamps[cur.slug]=old;return}
+  pendingPhoto=null;$('file').value='';$('stage').classList.remove('hit');$('miniOji').classList.remove('in');sheetState();render();toast('スタンプを消しました')};
 $('shareBtn').onclick=()=>{tap($('shareBtn'));share()};
-$('findBtn').onclick=()=>{tap($('findBtn'));$('q').focus();$('q').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});const sb=document.querySelector('.search');sb.classList.remove('pulse');void sb.offsetWidth;sb.classList.add('pulse')};
+$('findBtn').onclick=()=>{tap($('findBtn'));close();$('find').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});$('q').focus({preventScroll:true});const sb=document.querySelector('.search');sb.classList.remove('pulse');void sb.offsetWidth;sb.classList.add('pulse')};
+$('backupBtn').onclick=backup;
+$('restore').onchange=()=>{const f=$('restore').files[0];$('restore').value='';if(f)restore(f)};
 function tap(b){b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')}
-// quick genre chips
+// genre chips (combine with the chosen area)
 const CHIPS=[['ramen','ラーメン'],['curry','カレー'],['sweets','スイーツ'],['bakery','パン'],['teishoku','定食'],['burger','バーガー'],['sushi','寿司'],['leaf','完全ヴィーガン']];
 $('chips').innerHTML=CHIPS.map(([k,l],i)=>`<button type="button" class="chip" style="--i:${i}" data-q="${l}"><img src="/images/menu2/${k}.webp" alt="">${l}</button>`).join('');
-$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const on=c.classList.contains('on');document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));$('q').value=on?'':c.dataset.q;if(!on)c.classList.add('on');search()});
-$('q').addEventListener('input',()=>document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.q===$('q').value.trim())));
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const on=c.classList.contains('on');document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('on'));genre=on?'':c.dataset.q.toLowerCase();if(!on)c.classList.add('on');limit=5;search()});
 // sections pop in on scroll; tiles/badges animate once, then settle
-const io='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.querySelectorAll('.jp,.badges').forEach(x=>x.classList.add('settled')),2400)}}),{threshold:.2}):null;
+const io='IntersectionObserver' in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.querySelectorAll('.jp,.badges').forEach(x=>x.classList.add('settled')),2400)}}),{rootMargin:'0px 0px -12% 0px'}):null;
 document.querySelectorAll('.sec').forEach(s=>{if(io)io.observe(s);else{s.classList.add('in');s.querySelectorAll('.jp,.badges').forEach(x=>x.classList.add('settled'))}});
 // 王子: idle wink + tap reaction
 const OJI_LINES=['どこ行く？','おなかすいた！','ビーガン最高！','つぎは何食べる？','スタンプ集めよ！'];
 const wink=new Image();wink.src='/images/oji2/oji-winking.webp';
 if(!reduce)setInterval(()=>{const o=$('oji');if(o.classList.contains('jump'))return;const base=o.src;o.src=wink.src;setTimeout(()=>{if(o.src===wink.src)o.src=base},420)},6500);
-$('oji').onclick=()=>{const o=$('oji');o.classList.remove('tilt','jump');void o.offsetWidth;o.classList.add('tilt');const b=$('bubble');b.textContent=OJI_LINES[Math.floor(Math.random()*OJI_LINES.length)];b.style.animation='none';void b.offsetWidth;b.style.animation=''};
-$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{setPhoto(await thumbOf(f))}catch(e){toast('写真を読み込めませんでした')}};
+$('oji').onclick=()=>{const o=$('oji');o.classList.remove('tilt','jump');void o.offsetWidth;o.classList.add('tilt');say(OJI_LINES[Math.floor(Math.random()*OJI_LINES.length)])};
+// a photo: before the stamp it waits for ポン！; on an existing stamp it upgrades to gold at once
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f||!cur)return;try{pendingPhoto=await thumbOf(f)}catch(e){toast('写真を読み込めませんでした');return}if(data.stamps[cur.slug])doStamp();else sheetState()};
+if(Object.keys(data.stamps).length)$('bubble').textContent='おかえり！';
 render();
-fetch('/data/search.json').then(r=>r.json()).then(d=>{shops=d.shops||[];for(const s of shops)bySlug.set(s[0],s);search();const p=new URLSearchParams(location.search).get('shop');if(p)open(p)}).catch(()=>toast('お店データを読み込めませんでした'));
+fetch('/data/search.json').then(r=>r.json()).then(d=>{
+  for(const s of d.shops||[]){if(!s[0])continue;const pref=prefOf(s[3]);if(pref)prefTotal[pref]=(prefTotal[pref]||0)+1;
+    const o={slug:s[0],name:s[1],area:s[3],full:s[5]?1:0,type:s[6]||'',pref,hay:(s[1]+' '+s[2]+' '+s[3]+' '+s[4]+' '+(KW[s[6]]||'')+(s[5]?' 完全ヴィーガン':'')).toLowerCase()};
+    shops.push(o);bySlug.set(o.slug,o)}
+  areaChips();search();const p=new URLSearchParams(location.search).get('shop');if(p)open(p)}).catch(()=>toast('お店データを読み込めませんでした'));
 </script>
 </body>
 </html>
