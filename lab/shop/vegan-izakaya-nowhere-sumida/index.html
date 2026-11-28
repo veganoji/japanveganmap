@@ -107,10 +107,10 @@ h1,h2,h3{font-family:var(--round);font-weight:900;margin:0;letter-spacing:.02em;
   .logo img{height:38px}
   .logo b{font-size:15px}
   .site-nav{gap:7px}
-  .site-nav .btn-sm{font-size:12px;padding:8px 10px}
+  .site-nav .btn-sm{font-size:13px;padding:8px 10px}
   .site-nav .full{display:none}
   .site-nav .short{display:inline}
-  .lang{padding:8px 9px;font-size:12px}
+  .lang{padding:8px 9px;font-size:13px}
   .crumbs ol{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:12px;margin:0 -16px;padding-left:16px;padding-right:16px}
   .crumbs ol::-webkit-scrollbar{display:none}
   .crumbs li{flex:none}
@@ -118,6 +118,7 @@ h1,h2,h3{font-family:var(--round);font-weight:900;margin:0;letter-spacing:.02em;
   .block{margin-top:46px}
   .night{padding-top:170px}
   .night-copy h2{font-size:23px}
+  .pop small,.foot{font-size:13px}
 }
 .hero{position:relative;padding-bottom:100px}
 .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:center;padding-top:26px}
@@ -158,6 +159,12 @@ h1{font-size:clamp(38px,4.8vw,56px);line-height:1.15;margin:24px 0 4px}
 .checks b{display:block;font:900 15.5px/1.4 var(--round)}
 .checks small{display:block;font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:2px}
 
+.says{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:0;padding:20px 28px;background:var(--cream)}
+.says img{height:150px;width:auto}
+.says blockquote{margin:0;position:relative;background:var(--white);border:2.5px solid var(--ink);border-radius:20px;padding:16px 20px;box-shadow:3px 3px 0 var(--ink)}
+.says blockquote::before{content:"";position:absolute;left:-12px;top:34px;width:18px;height:18px;background:var(--white);border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.says-h{font:900 14px/1 var(--round);color:var(--gold-deep);margin-bottom:8px!important}
+.says blockquote p{font-size:16px;line-height:1.9}
 .info-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:26px;align-items:start}
 .info-card{padding:24px 28px}
 .info{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:0;font-size:15px;line-height:1.75}
@@ -205,6 +212,15 @@ h1{font-size:clamp(38px,4.8vw,56px);line-height:1.15;margin:24px 0 4px}
 .event b{font:900 17px/1.5 var(--round)}
 .event p{font-size:14px;color:var(--ink-soft);margin-top:2px}
 
+.rally{display:flex;align-items:center;gap:22px;padding:14px 28px;text-decoration:none;background:var(--gold-soft);transition:transform .16s,box-shadow .16s}
+.rally:hover{transform:translate(2px,2px);box-shadow:3px 4px 0 var(--ink)}
+.rally img{height:104px;width:auto;flex:none}
+.rally-body{flex:1;display:grid;gap:4px}
+.rally-body b{font:900 22px/1.4 var(--round)}
+.rally-body b span{display:inline-block;color:inherit;font-size:inherit}
+.rally-body span{font-size:15.5px;color:var(--ink-soft)}
+.rally-go{flex:none;width:46px;height:46px;border-radius:50%;background:var(--white);border:2.5px solid var(--ink);display:grid;place-items:center;font:900 20px/1 var(--round);font-style:normal}
+
 .near-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .near{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;border-radius:20px;box-shadow:4px 4px 0 var(--ink);transition:transform .16s,box-shadow .16s}
 .near:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
@@ -235,39 +251,69 @@ h1{font-size:clamp(38px,4.8vw,56px);line-height:1.15;margin:24px 0 4px}
 @media (max-width:760px){
   body.shop{padding-bottom:78px}
   .hero{padding-bottom:84px}
-  .hero-grid{grid-template-columns:1fr;gap:26px;padding-top:14px}
+  .hero-grid{grid-template-columns:1fr;gap:22px;padding-top:14px}
   h1{font-size:33px;margin-top:20px}
-  .lead{font-size:15.5px}
-  .cta .btn{flex:1 1 100%}
-  .scene{min-height:340px}
+  .lead{font-size:16px;line-height:1.9;margin-bottom:16px}
+  .chip{font-size:14px}
+  .cta{display:none}
+  .scene{min-height:280px;border-radius:26px}
+  .bubble{top:14px;left:14px;right:14px;padding:10px 14px}
   .check{margin-top:-58px}
-  .check-card{grid-template-columns:1fr;gap:16px;padding:22px 18px}
-  .stamp{margin:0 auto;width:118px;height:118px}
-  .check-body h2{text-align:center}
-  .checks{grid-template-columns:1fr}
+  .check-card{grid-template-columns:auto 1fr;gap:16px 14px;padding:18px 18px 22px}
+  .check-body{display:contents}
+  .stamp{width:104px;height:104px}
+  .stamp img{width:34px;height:34px}
+  .stamp span{font-size:13px}
+  .check-body h2{margin:0;font-size:22px}
+  .checks{grid-column:1/-1;grid-template-columns:1fr;gap:14px}
+  .checks b{font-size:16px}
+  .checks small{font-size:14px}
+  .says{grid-template-columns:1fr;text-align:center;padding:18px}
+  .says img{height:120px;margin:0 auto}
+  .says-h{font-size:15px}
+  .says blockquote::before{left:50%;top:-11px;transform:translateX(-50%) rotate(135deg)}
   .info-grid,.talk-grid,.near-grid{grid-template-columns:1fr}
   .info-grid>*,.talk-grid>*,.near-grid>*{min-width:0}
-  .info-card{padding:20px}
-  .info{font-size:14.5px;gap:10px 14px}
+  .info-grid{gap:18px}
+  .info-card{padding:18px 18px 20px}
+  .info{grid-template-columns:1fr;gap:0;font-size:16px;line-height:1.7}
+  .info dt{font-size:14px;line-height:1.5}
+  .info dd+dt{margin-top:14px;padding-top:14px;border-top:2px dashed var(--line)}
+  .map-card .map{height:250px}
   .oshinagaki{padding:4px 18px 14px}
   .oshinagaki li{grid-template-columns:64px 1fr;gap:14px}
   .m-icon,.m-photo{width:64px;height:64px}
   .m-row{flex-wrap:wrap;gap:2px 8px}
-  .m-row b{font-size:16px}
+  .m-row b{font-size:16.5px}
+  .m-desc{font-size:14.5px}
+  .m-note{font-size:13px;text-align:center}
   .dots{display:none}
-  .talk-oji,.video{position:relative;top:auto}
-  .talk-oji{max-width:230px}
+  .talk-oji{display:none}
+  .video{position:relative;top:auto}
+  .qa p{font-size:15.5px}
   .qa.a p{max-width:100%}
+  .event p{font-size:14.5px}
+  .rally{gap:12px;padding:10px 14px 10px 10px}
+  .rally img{height:84px}
+  .rally-body b{font-size:18px}
+  .rally-body span{font-size:14px;line-height:1.55}
+  .rally-go{width:38px;height:38px;font-size:17px}
+  .near-grid{gap:12px}
+  .near{padding:14px 16px}
+  .near-body small{font-size:14px}
   .about{grid-template-columns:1fr;text-align:center;padding:22px 18px}
   .about-oji{margin:0 auto;width:96px}
+  .checked{font-size:15px}
+  .srcs{font-size:14px}
+  .srcs>span{font-size:14px}
   .srcs,.about-actions{justify-content:center}
   .m-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,249,238,.96);border-top:2px solid var(--ink);backdrop-filter:blur(8px)}
-  .m-cta .btn{flex:1;padding:12px 10px}
+  .m-cta .btn{flex:1;padding:13px 10px}
 }</style>
 </head>
 <body class="shop v-full">
 <div class="page-bg" aria-hidden="true"></div>
-<div class="preview-bar">🧾 プレビュー（未公開）</div><div style="background:#C9223A;color:#FFF9EE;font:700 13px/1.4 'Zen Maru Gothic','Noto Sans JP',sans-serif;padding:9px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;border-bottom:2.5px solid #1F1812"><span>🧪 v2 デザインラボ</span><a href="/lab/shop/miraishoku-restaurant-awa-shinjuku/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🌿 未来食レストラン AWA</a><a href="/lab/shop/vegan-izakaya-nowhere-sumida/" style="color:#1F1812;background:#FFF9EE;border:2px solid #FFF9EE;border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:900;white-space:nowrap">🌿 ヴィーガン居酒屋 のうえあ</a><a href="/lab/shop/vegan-soba-tokyo-ayler-setagaya/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🌿 ヴィーガン ソバ トウキョウ 🎬</a><a href="/lab/shop/tudore-tranquility-shibuya/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🌱 トゥドレ トランクイリティ</a><a href="/lab/area/tokyo/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🗾 東京都</a><a href="/lab/area/tokyo/shinjuku/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🏙 新宿区</a><a href="/lab/en/shop/vegan-izakaya-nowhere-sumida/" style="color:#FFF9EE;margin-left:6px">EN版を見る ↔</a></div>
+<div class="preview-bar">🧾 プレビュー（未公開）</div><style>@media (max-width:760px){.labbar{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.labbar::-webkit-scrollbar{display:none}.labbar>*{flex:none}}</style><div class="labbar" style="background:#C9223A;color:#FFF9EE;font:700 13px/1.4 'Zen Maru Gothic','Noto Sans JP',sans-serif;padding:9px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;border-bottom:2.5px solid #1F1812"><span>🧪 v2 デザインラボ</span><a href="/lab/shop/miraishoku-restaurant-awa-shinjuku/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🌿 未来食レストラン AWA</a><a href="/lab/shop/vegan-izakaya-nowhere-sumida/" style="color:#1F1812;background:#FFF9EE;border:2px solid #FFF9EE;border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:900;white-space:nowrap">🌿 ヴィーガン居酒屋 のうえあ</a><a href="/lab/shop/vegan-soba-tokyo-ayler-setagaya/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🌿 ヴィーガン ソバ トウキョウ 🎬</a><a href="/lab/shop/tudore-tranquility-shibuya/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🌱 トゥドレ トランクイリティ</a><a href="/lab/area/tokyo/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🗾 東京都</a><a href="/lab/area/tokyo/shinjuku/" style="color:#FFF9EE;background:transparent;border:2px solid rgba(255,249,238,.45);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700;white-space:nowrap">🏙 新宿区</a><a href="/lab/en/shop/vegan-izakaya-nowhere-sumida/" style="color:#FFF9EE;margin-left:6px">EN版を見る ↔</a></div>
 <header class="site"><div class="wrap site-in">
   <a class="logo" href="/"><img src="https://veganmapjapan.org/images/oji2/map-japan.webp" alt="" width="40" height="48"><b>日本ビーガンマップ</b></a>
   <nav class="site-nav">
@@ -352,19 +398,26 @@ h1{font-size:clamp(38px,4.8vw,56px);line-height:1.15;margin:24px 0 4px}
   </div>
 </section>
 <section class="wrap block reveal">
+  <a class="rally card" href="/lab/stamps/?shop=vegan-izakaya-nowhere-sumida">
+    <img src="https://veganmapjapan.org/images/oji2/oji-excited.webp" alt="" loading="lazy">
+    <span class="rally-body"><b><span>行ったら、</span><span>スタンプをポン！</span></b><span>王子スタンプ帳に記録しよう。</span></span>
+    <i class="rally-go" aria-hidden="true">→</i>
+  </a>
+</section>
+<section class="wrap block reveal">
   <h2 class="sec">近くのヴィーガンスポット</h2>
   <div class="near-grid">
     <a class="near card" href="https://maps.app.goo.gl/nzXqS55Su78e2BDg7" target="_blank" rel="noopener">
-      <span class="near-pin" aria-hidden="true" style="--c:#B9A98E"></span>
-      <span class="near-body"><b>Umenohana Tokyo Skytree Town Soramachiten</b><small>約460m</small></span>
+      <span class="near-pin" aria-hidden="true" style="--c:#D4A847"></span>
+      <span class="near-body"><b>梅の花 東京スカイツリータウン・ソラマチ店</b><small>約460m ・ ヴィーガンメニューあり</small></span>
     </a>
-    <a class="near card" href="https://maps.app.goo.gl/rCyu5qRb7wsb9SFN8" target="_blank" rel="noopener">
-      <span class="near-pin" aria-hidden="true" style="--c:#B9A98E"></span>
-      <span class="near-body"><b>Gensoba Shingari Asakusa Honten</b><small>約720m</small></span>
+    <a class="near card" href="https://www.google.com/maps/place/HALAL+AND+VEGAN+RAMEN+DATTEBAYO+Asakusa/data=!4m2!3m1!1s0x60188feca5815ec1:0x39b3dc2380c9ab22" target="_blank" rel="noopener">
+      <span class="near-pin" aria-hidden="true" style="--c:#D4A847"></span>
+      <span class="near-body"><b>ハラル＆ビーガンラーメン ダッテバヨ！浅草</b><small>約490m ・ ヴィーガンメニューあり</small></span>
     </a>
-    <a class="near card" href="https://maps.app.goo.gl/ir8X4Q93sFqVGB8d9" target="_blank" rel="noopener">
-      <span class="near-pin" aria-hidden="true" style="--c:#B9A98E"></span>
-      <span class="near-body"><b>KAIKA Tokyo by The Share Hotels</b><small>約820m</small></span>
+    <a class="near card" href="https://www.google.com/maps/place/Suke6+Diner/data=!4m2!3m1!1s0x60188ec413dd2b1d:0x482c5a895ee24bca" target="_blank" rel="noopener">
+      <span class="near-pin" aria-hidden="true" style="--c:#D4A847"></span>
+      <span class="near-body"><b>スケロク ダイナー</b><small>約520m ・ ヴィーガンメニューあり</small></span>
     </a>
   </div>
 </section>
