@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="No3TsaDeq0qSFKsd2VZ9HFZgt0SkjN4EW-fR0NZjrmE" />
   <title>日本ビーガンマップ · Japan Vegan Map — ビーガン王子</title>
-  <meta name="description" content="北海道から沖縄まで、ビーガン対応のレストラン・カフェ・ショップを2,500店以上あつめた、日本最大級のビーガンマップ。ビーガン王子と一緒に、近くの一軒から。" />
+  <meta name="description" content="北海道から沖縄まで、ビーガン対応のレストラン・カフェ・ショップを2,900店以上あつめた、日本最大級のビーガンマップ。ビーガン王子と一緒に、近くの一軒から。" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://veganmapjapan.org/" />
   <link rel="alternate" hreflang="ja" href="https://veganmapjapan.org/" />
@@ -19,7 +19,7 @@
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="日本ビーガンマップ · Japan Vegan Map" />
-  <meta property="og:description" content="日本最大級のビーガンマップ。2,500店以上のビーガン対応店を、地図でかんたんに。" />
+  <meta property="og:description" content="日本最大級のビーガンマップ。2,900店以上のビーガン対応店を、地図でかんたんに。" />
   <meta property="og:url" content="https://veganmapjapan.org/" />
   <meta property="og:image" content="https://veganmapjapan.org/lab/home-v2/img/social-og-cover.webp" />
   <meta property="og:image:width" content="1200" />
@@ -28,7 +28,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="日本ビーガンマップ · Japan Vegan Map" />
-  <meta name="twitter:description" content="日本最大級のビーガンマップ。2,500店以上のビーガン対応店を、地図でかんたんに。" />
+  <meta name="twitter:description" content="日本最大級のビーガンマップ。2,900店以上のビーガン対応店を、地図でかんたんに。" />
   <meta name="twitter:image" content="https://veganmapjapan.org/lab/home-v2/img/social-og-cover.webp" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/lab/home-v2/img/favicon-32.webp" />
@@ -38,6 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/lab/home-v2/site.css" />
+  <style>.m-only{display:none}@media (max-width:639.98px){.m-only{display:inline}.d-only{display:none}.m-bal{text-wrap:balance}}</style>
   <style>.live-tag{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font:900 11px/1 "Noto Sans JP",sans-serif;letter-spacing:.12em;color:#C9223A}.live-tag i{width:8px;height:8px;border-radius:50%;background:#C9223A;animation:lp 1.6s ease-in-out infinite}@keyframes lp{50%{opacity:.25;transform:scale(.7)}}.live-tag[hidden]{display:none}</style>
 </head>
 <body class="font-jp">
@@ -87,14 +88,15 @@
         <p class="mt-3 text-[13px] sm:text-[15px] tracking-[0.16em] uppercase text-muted font-bold">Japan's Largest Vegan Map</p>
 
         <p class="mt-4 sm:mt-6 mx-auto lg:mx-0 max-w-[520px] text-[15px] sm:text-[17px] leading-[1.9] sm:leading-[1.95] text-ink-soft">
-          ラーメンも、スイーツも、あの定食も。<br class="hidden sm:block"/>
-          <span class="text-royal font-bold">「植物性」で食べられるお店</span>を、ぜんぶ地図に。<br/>
+          <span class="d-only">ラーメンも、スイーツも、あの定食も。<br/>
+          <span class="text-royal font-bold">「植物性」で食べられるお店</span>を、ぜんぶ地図に。<br/></span>
+          <span class="m-only"><span class="text-royal font-bold">「植物性」で食べられるお店</span>を地図に。<br/></span>
           近くの一軒から、気軽に行ってみよう！
         </p>
 
         <!-- stat -->
         <div class="mt-5 sm:mt-7 flex items-end justify-center lg:justify-start gap-3">
-          <div class="stat-num text-[58px] sm:text-[76px]" data-live data-count="2500" data-suffix="+" data-suffix-class="text-gold">2,500<span class="text-gold">+</span></div>
+          <div class="stat-num text-[58px] sm:text-[76px]" data-live data-count="2900" data-suffix="+" data-suffix-class="text-gold">2,900<span class="text-gold">+</span></div>
           <div class="pb-2 text-left">
             <div class="font-display text-[16px] sm:text-[18px] text-ink leading-tight">店舗掲載中</div><div class="live-tag" id="liveTag" hidden><i></i>LIVE</div>
           </div>
@@ -118,10 +120,10 @@
           <img src="/lab/home-v2/img/mascot-map-japan.webp" alt="日本地図を持つビーガン王子" class="w-full h-auto bob drop-shadow-[0_18px_30px_rgba(31,24,18,.18)]" loading="eager"/>
 
           <!-- floating real-food bubbles -->
-          <div class="food-pin lg floaty"  style="top:3%; left:-3%;"><img src="/lab/home-v2/img/food-ramen.webp" alt="ビーガンラーメン"/></div>
-          <div class="food-pin floaty-2"   style="top:21%; right:-5%;"><img src="/lab/home-v2/img/food-sushi.webp" alt="ビーガン寿司"/></div>
-          <div class="food-pin floaty-3"   style="bottom:19%; left:-6%;"><img src="/lab/home-v2/img/food-cheesecake.webp" alt="ビーガンスイーツ"/></div>
-          <div class="food-pin floaty"     style="bottom:3%; right:1%; animation-delay:.5s;"><img src="/lab/home-v2/img/food-burger.webp" alt="ビーガンバーガー"/></div>
+          <div class="food-pin lg floaty"  style="top:3%; left:-3%;"><img src="/lab/home-v2/img/real/pin-ramen.webp" alt="ビーガンラーメン"/></div>
+          <div class="food-pin floaty-2"   style="top:21%; right:-5%;"><img src="/lab/home-v2/img/real/pin-sushi.webp" alt="ビーガン寿司"/></div>
+          <div class="food-pin floaty-3"   style="bottom:19%; left:-6%;"><img src="/lab/home-v2/img/real/pin-cake.webp" alt="ビーガンのショートケーキ"/></div>
+          <div class="food-pin floaty"     style="bottom:3%; right:1%; animation-delay:.5s;"><img src="/lab/home-v2/img/real/pin-burger.webp" alt="ビーガンバーガー"/></div>
         </div>
       </div>
 
@@ -140,18 +142,16 @@
   <section id="discover" class="px-5 sm:px-8 py-12 sm:py-24" style="background-color:#FFF9EE; background-image:linear-gradient(rgba(255,249,238,.62),rgba(255,249,238,.62)), url('/lab/home-v2/img/bg-food-doodle.webp'); background-size:cover; background-position:center;">
     <div class="max-w-[1080px] mx-auto">
       <div class="max-w-2xl mx-auto text-center reveal">
-        <h2 class="font-display display-tight text-[32px] sm:text-[52px] text-royal">えっ、これがビーガン！？</h2>
-        <p class="mt-4 text-[15px] sm:text-[18px] text-ink-soft">一口で、イメージが変わるはず。</p>
+        <h2 class="font-display display-tight text-[32px] sm:text-[52px] text-royal">えっ、<br class="m-only"/>これがビーガン！？</h2>
         <p class="mt-6 text-[15px] sm:text-[16px] leading-[1.95] text-ink font-medium">
-          ラーメンも、からあげも、チーズケーキも。<br class="hidden sm:block"/>
-          これ全部、お肉も卵も乳製品も<span class="text-royal font-bold">使っていません</span>。
-          そんなお店を、北海道から沖縄まで地図にあつめました。
+          これ全部、お肉も卵も乳製品も<span class="text-royal font-bold">使っていません</span>。<br class="m-only"/>
+          そんなお店を、北海道から沖縄まで<br class="m-only"/>地図にあつめました。
         </p>
       </div>
 
       <!-- Auto-scroll food photo gallery (built by JS) -->
       <div class="gallery reveal mt-10 sm:mt-14">
-        <div class="gallery-track" id="food-track"></div>
+        <div class="gallery-track" id="food-track" style="animation-duration:63s"></div>
       </div>
     </div>
   </section>
@@ -160,8 +160,8 @@
   <section class="crown-bg crown-bg-paper px-5 sm:px-8 py-12 sm:py-20 text-paper" style="background:linear-gradient(135deg,#C9223A 0%,#9C1428 100%);">
     <div class="max-w-[980px] mx-auto grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 text-center reveal">
       <div>
-        <div class="font-display text-[52px] sm:text-[64px] leading-none" data-live data-count="2500" data-suffix="+" data-suffix-class="text-gold-soft">2,500<span class="text-gold-soft">+</span></div>
-        <div class="mt-2 text-[14px] sm:text-[15px] tracking-wide opacity-90">掲載店舗 · Listings</div>
+        <div class="font-display text-[52px] sm:text-[64px] leading-none" data-live data-count="2900" data-suffix="+" data-suffix-class="text-gold-soft">2,900<span class="text-gold-soft">+</span></div>
+        <div class="mt-2 text-[14px] sm:text-[15px] tracking-wide opacity-90">掲載店舗</div>
       </div>
       <div class="sm:border-x border-paper/25">
         <div class="font-display text-[52px] sm:text-[64px] leading-none" data-count="47">47</div>
@@ -178,8 +178,8 @@
   <section class="px-5 sm:px-8 py-12 sm:py-24">
     <div class="max-w-[1080px] mx-auto">
       <div class="text-center reveal">
-        <h2 class="font-display display-tight text-[30px] sm:text-[46px] text-ink">食べることは、いちばん身近な「選択」。</h2>
-        <p class="mt-4 text-[15px] sm:text-[16px] text-ink-soft">同じ一皿が、こんなにいろんなものにつながっている。</p>
+        <h2 class="font-display display-tight text-[30px] sm:text-[46px] text-ink">食べることは、<br class="m-only"/>いちばん身近な「選択」。</h2>
+        <p class="mt-4 text-[15px] sm:text-[16px] leading-[1.95] text-ink font-medium">同じ一皿が、<br class="m-only"/>こんなにいろんなものにつながっている。</p>
       </div>
 
       <div class="mt-8 sm:mt-16 grid sm:grid-cols-3 gap-3 sm:gap-7 reveal">
@@ -223,9 +223,9 @@
           <img src="/lab/home-v2/img/oji-oji_idea.webp" alt="" class="w-32 sm:w-40 h-auto object-contain bob" loading="lazy"/>
         </div>
         <div class="text-center sm:text-left">
-          <h2 class="font-display display-tight text-[26px] sm:text-[38px] text-ink">あなたの「推し店」、<br class="hidden sm:block"/>地図にのせよう。</h2>
-          <p class="mt-4 text-[15px] sm:text-[16px] leading-[1.9] text-ink-soft">
-            お気に入りのビーガン対応店を見つけたら、ぜひ教えてください！あなたの一軒が、誰かの新しいお気に入りのお店になるかも。
+          <h2 class="font-display display-tight text-[26px] sm:text-[38px] text-ink">「推し店」を、<br/>地図にのせよう。</h2>
+          <p class="m-bal mt-4 text-[15px] sm:text-[16px] leading-[1.9] text-ink-soft">
+            ビーガン対応のお店、ぜひ教えてください！<br/>あなたの一軒が、誰かの推し店に。
           </p>
           <div class="mt-6 flex flex-wrap gap-3 justify-center sm:justify-start">
             <a href="https://forms.monday.com/forms/embed/ae7ddb21cdeb1544ff69794ebe9646c2?r=use1" target="_blank" rel="noopener" class="btn-primary !text-[15px] sm:!text-[16px] !px-7 !py-3.5">
@@ -321,7 +321,7 @@
       });
     });
 
-    // Live count: pins on the Google list right now (/data/home.json on_map). Falls back to the static 2,500+.
+    // Live count: pins on the Google list right now (/data/home.json on_map). Until that field exists the static 2,900+ shows.
     var liveReady = fetch('/data/home.json').then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.on_map) return;
       document.querySelectorAll('[data-live]').forEach(function (el) { el.setAttribute('data-count', d.on_map); el.removeAttribute('data-suffix'); });
@@ -370,19 +370,23 @@
       var track = document.getElementById('food-track');
       if (!track) return;
       var FOOD = [
-        { slug: 'ramen',      name: 'ラーメン',      e: '🍜' },
-        { slug: 'karaage',    name: 'からあげ',      e: '🍗' },
-        { slug: 'gyoza',      name: '餃子',          e: '🥟' },
-        { slug: 'curry',      name: 'カレー',        e: '🍛' },
-        { slug: 'sushi',      name: 'お寿司',        e: '🍣' },
-        { slug: 'burger',     name: 'バーガー',      e: '🍔' },
-        { slug: 'cheesecake', name: 'チーズケーキ',  e: '🍰' },
-        { slug: 'bowl',       name: 'ブッダボウル',  e: '🥗' }
+        { slug: 'ramen',       name: 'ラーメン',       e: '🍜' },
+        { slug: 'cake',        name: 'ショートケーキ', e: '🍰' },
+        { slug: 'gyoza',       name: '餃子',           e: '🥟' },
+        { slug: 'burger',      name: 'バーガー',       e: '🍔' },
+        { slug: 'sushi',       name: 'お寿司',         e: '🍣' },
+        { slug: 'pancake',     name: 'パンケーキ',     e: '🥞' },
+        { slug: 'curry',       name: 'カレー',         e: '🍛' },
+        { slug: 'pizza',       name: 'ピザ',           e: '🍕' },
+        { slug: 'okonomiyaki', name: 'お好み焼き',     e: '🥢' },
+        { slug: 'parfait',     name: 'パフェ',         e: '🍨' },
+        { slug: 'takoyaki',    name: 'たこ焼き',       e: '🐙' },
+        { slug: 'teishoku',    name: '定食',           e: '🍱' }
       ];
       function makeItem(f) {
         var item = document.createElement('div'); item.className = 'gallery-item';
         var img = document.createElement('img'); img.className = 'ph';
-        img.src = '/lab/home-v2/img/food/' + f.slug + '.webp'; img.alt = f.name; img.loading = 'lazy';
+        img.src = '/lab/home-v2/img/real/' + f.slug + '.webp'; img.alt = f.name; img.loading = 'lazy';
         img.onerror = function () {
           var d = document.createElement('div'); d.className = 'ph';
           d.style.cssText = 'display:flex;align-items:center;justify-content:center;font-size:54px;';
