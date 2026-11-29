@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Japan Vegan Map — Eat Vegan Anywhere in Japan</title>
-  <meta name="description" content="From Hokkaido to Okinawa: 2,300+ vegan-friendly restaurants, cafés and shops on Japan's largest vegan map. Plan your trip and eat plant-based anywhere — with Vegan Oji." />
+  <meta name="google-site-verification" content="No3TsaDeq0qSFKsd2VZ9HFZgt0SkjN4EW-fR0NZjrmE" />
+  <title>Japan Vegan Map · Eat Vegan Anywhere in Japan</title>
+  <meta name="description" content="From Hokkaido to Okinawa: 2,900+ vegan-friendly restaurants, cafés and shops on Japan's largest vegan map. Plan your trip and eat plant-based anywhere, with Vegan Oji." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://veganmapjapan.org/en/" />
   <link rel="alternate" hreflang="ja" href="https://veganmapjapan.org/" />
@@ -17,218 +18,33 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:title" content="Japan Vegan Map" />
-  <meta property="og:description" content="Japan's largest vegan map — 2,300+ vegan-friendly spots, all in one place." />
+  <meta property="og:description" content="Japan's largest vegan map. 2,900+ vegan-friendly places, all on one map." />
   <meta property="og:url" content="https://veganmapjapan.org/en/" />
   <meta property="og:image" content="https://veganmapjapan.org/images/social/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Japan Vegan Map — Vegan Oji holding a map of Japan" />
+  <meta property="og:image:alt" content="Japan Vegan Map: Vegan Oji with a map of Japan" />
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Japan Vegan Map" />
-  <meta name="twitter:description" content="Japan's largest vegan map — 2,300+ vegan-friendly spots, all in one place." />
+  <meta name="twitter:description" content="Japan's largest vegan map. 2,900+ vegan-friendly places, all on one map." />
   <meta name="twitter:image" content="https://veganmapjapan.org/images/social/og-cover.jpg" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png" />
   <meta name="theme-color" content="#FFF9EE" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-  <style type="text/tailwindcss">
-    /* Seed rule first — keeps the Tailwind v4 browser parser from choking on @theme. */
-    .__seed { color: inherit; }
-
-    @theme {
-      --color-paper: #FFF9EE;
-      --color-cream: #FDF1DA;
-      --color-cream-2: #F6E4BD;
-      --color-royal: #C9223A;
-      --color-royal-soft: #E55063;
-      --color-royal-deep: #9C1428;
-      --color-gold: #D4A847;
-      --color-gold-soft: #E8C76F;
-      --color-gold-deep: #9C7E2A;
-      --color-ink: #1F1812;
-      --color-ink-soft: #3C2E22;
-      --color-muted: #786148;
-      --color-sky: #B5D5E8;
-      --color-blush: #F8C8D2;
-      --color-leaf: #6C9560;
-      --color-leaf-deep: #3F6A3A;
-      --color-line: #E9D9B5;
-      --font-noto-sans-jp: "Noto Sans JP", sans-serif;
-    }
-
-    html { background: var(--color-paper); }
-    body {
-      background-color: var(--color-paper);
-      background-image: url('/images/bg/paper-wash.jpg');
-      background-size: cover; background-position: center top; background-attachment: fixed;
-      color: var(--color-ink); -webkit-font-smoothing: antialiased;
-    }
-    @media (max-width: 640px){ body { background-attachment: scroll; } }
-    /* Hero countryside veil — keeps text legible over the scene */
-    .hero-veil { position:absolute; inset:0; z-index:0; pointer-events:none;
-      background:linear-gradient(105deg, rgba(255,249,238,.92) 0%, rgba(255,249,238,.66) 34%, rgba(255,249,238,.22) 64%, rgba(255,249,238,0) 100%); }
-    @media (max-width:640px){
-      .hero-veil { background:linear-gradient(180deg, rgba(255,249,238,.26) 0%, rgba(255,249,238,.42) 36%, rgba(255,249,238,.82) 66%, rgba(255,249,238,.95) 100%); }
-    }
-
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-    @media (max-width: 767px) { html { scroll-padding-top: 72px; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body { font-family: var(--font-noto-sans-jp); overflow-x: hidden; }
-
-    .font-display { font-family: var(--font-noto-sans-jp); font-weight: 900; }
-    .font-jp      { font-family: var(--font-noto-sans-jp); }
-    .display-tight { letter-spacing: -0.035em; line-height: 0.96; }
-
-    /* ── Chibi-sticker buttons (site-wide veganoji style) ── */
-    @utility btn-primary {
-      @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-royal text-paper px-5 sm:px-6 py-3 text-[14px] sm:text-[15px];
-      font-family: "Noto Sans JP", sans-serif; font-weight: 700;
-      border: 2.5px solid var(--color-ink);
-      box-shadow: 4px 4px 0 var(--color-ink);
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-    }
-    @utility btn-ghost {
-      @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-paper text-royal px-5 sm:px-6 py-3 text-[14px] sm:text-[15px];
-      font-family: "Noto Sans JP", sans-serif; font-weight: 700;
-      border: 2.5px solid var(--color-ink);
-      box-shadow: 4px 4px 0 var(--color-ink);
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
-    }
-    @utility btn-gold {
-      @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gold text-ink px-5 sm:px-6 py-3 text-[14px] sm:text-[15px];
-      font-family: "Noto Sans JP", sans-serif; font-weight: 700;
-      border: 2.5px solid var(--color-ink);
-      box-shadow: 4px 4px 0 var(--color-ink);
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-    }
-    .btn-primary:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--color-ink); background: var(--color-royal-deep); }
-    .btn-gold:hover    { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--color-ink); background: var(--color-gold-deep); color: var(--color-paper); }
-    .btn-ghost:hover   { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--color-ink); background: var(--color-royal); color: var(--color-paper); }
-    .btn-primary:active, .btn-ghost:active, .btn-gold:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--color-ink); }
-
-    .eyebrow { @apply inline-flex items-center gap-2 text-[11px] sm:text-[12px] tracking-[0.22em] uppercase text-royal font-bold; }
-    .chip-tag {
-      @apply inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-[14px] sm:text-[15px] text-ink;
-      font-weight: 700; border: 2px solid var(--color-ink);
-      box-shadow: 2px 2px 0 var(--color-ink);
-    }
-
-    /* ── Crown watermark (subtle, drifting) ── */
-    .crown-bg { position: relative; --crown-tile: 150px; }
-    .crown-bg > * { position: relative; z-index: 1; }
-    .crown-bg::before {
-      content:""; position:absolute; inset:0;
-      -webkit-mask-image:url('/images/decorations/crown-pattern.svg'); mask-image:url('/images/decorations/crown-pattern.svg');
-      -webkit-mask-repeat:repeat; mask-repeat:repeat;
-      -webkit-mask-size:var(--crown-tile) var(--crown-tile); mask-size:var(--crown-tile) var(--crown-tile);
-      background: var(--crown-color, #C9223A); opacity: var(--crown-opacity, 0.04);
-      pointer-events:none; z-index:0; animation: crownDrift 80s linear infinite;
-    }
-    @keyframes crownDrift { from { mask-position:0 0; -webkit-mask-position:0 0; } to { mask-position:var(--crown-tile) var(--crown-tile); -webkit-mask-position:var(--crown-tile) var(--crown-tile); } }
-    .crown-bg-gold { --crown-color:#D4A847; --crown-opacity:0.06; }
-    .crown-bg-paper{ --crown-color:#FFF9EE; --crown-opacity:0.08; }
-    @media (prefers-reduced-motion: reduce){ .crown-bg::before{ animation:none; } }
-
-    /* ── Hero floating food bubbles (real-food photo pins) ── */
-    .food-pin {
-      position:absolute; overflow:hidden;
-      width:66px; height:66px; border-radius:50%;
-      border:3px solid var(--color-ink); box-shadow:3px 4px 0 rgba(31,24,18,.28);
-      background:var(--color-paper); z-index:5;
-    }
-    .food-pin img { width:100%; height:100%; object-fit:cover; display:block; }
-    .food-pin.lg { width:80px; height:80px; }
-    @media (max-width:640px){ .food-pin{ width:50px; height:50px; border-width:2.5px; } .food-pin.lg{ width:60px; height:60px; } }
-    .floaty   { animation: floaty 5s ease-in-out infinite; }
-    .floaty-2 { animation: floaty 6.4s ease-in-out infinite; }
-    .floaty-3 { animation: floaty 5.8s ease-in-out infinite .8s; }
-    @keyframes floaty { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-10px); } }
-    @media (prefers-reduced-motion: reduce){ .floaty,.floaty-2,.floaty-3{ animation:none; } }
-
-    .bob { animation: bob 4s ease-in-out infinite; }
-    @keyframes bob { 0%,100%{ transform: translateY(0) rotate(0); } 50%{ transform: translateY(-8px) rotate(-1.5deg); } }
-    @media (prefers-reduced-motion: reduce){ .bob{ animation:none; } }
-
-    .sparkle { animation: sparkle 3.2s ease-in-out infinite; }
-    @keyframes sparkle { 0%,100%{ opacity:.35; transform: scale(.85); } 50%{ opacity:1; transform: scale(1.1); } }
-
-    /* ── Stat counter big number ── */
-    .stat-num { font-weight:900; letter-spacing:-0.03em; line-height:0.9; color:var(--color-royal); }
-
-    /* ── Food photo gallery (auto-scroll marquee, Health-page style) ── */
-    .gallery { overflow:hidden; position:relative;
-      -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
-              mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); }
-    .gallery-track { display:flex; gap:16px; width:max-content; animation: gscroll 42s linear infinite; }
-    .gallery:hover .gallery-track { animation-play-state: paused; }
-    @keyframes gscroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .gallery-item { width:230px; flex-shrink:0; }
-    .gallery-item .ph { width:230px; height:172px; object-fit:cover; display:block; background:#EAF4E4;
-      border:2.5px solid var(--color-ink); border-radius:18px; box-shadow:5px 5px 0 var(--color-ink); }
-    .gallery-item .cap { text-align:center; font-weight:700; font-size:12.5px; margin-top:9px; color:var(--color-ink); }
-    @media (min-width:640px){ .gallery-item, .gallery-item .ph { width:280px; } .gallery-item .ph { height:210px; } }
-    @media (prefers-reduced-motion: reduce){ .gallery-track { animation:none; } }
-
-    /* ── Explore cards — full-colour big breakout stickers ──
-       Desktop: tall card, giant icon bursting out the top.
-       Mobile:  slim full-width horizontal row (icon left, text right). ── */
-    .ex2 { position:relative; display:flex; align-items:center; gap:15px; text-decoration:none;
-      border:3px solid var(--color-ink); border-radius:20px; box-shadow:4px 5px 0 var(--color-ink);
-      background:var(--ex-grad); color:var(--color-paper); padding:15px 18px;
-      transition: transform .2s ease, box-shadow .2s ease; }
-    .ex2:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--color-ink); }
-    .ex2-ic { width:64px; height:64px; flex:0 0 64px; object-fit:contain;
-      filter:drop-shadow(0 5px 8px rgba(31,24,18,.32)); transition:transform .25s ease; }
-    .ex2:hover .ex2-ic { transform:rotate(-5deg) scale(1.06); }
-    .ex2-body { flex:1; text-align:left; min-width:0; }
-    .ex2 h3 { font-weight:900; font-size:21px; color:#fff; line-height:1.1; }
-    .ex2 p { margin-top:3px; font-size:12.5px; line-height:1.55; color:rgba(255,249,238,.93); }
-    .ex2-cta { margin-top:9px; display:inline-flex; align-items:center; gap:7px; font-weight:700; font-size:13px;
-      background:var(--color-paper); color:var(--ex-accent); border:2.5px solid var(--color-ink); border-radius:11px;
-      padding:6px 13px; box-shadow:3px 3px 0 var(--color-ink); }
-    .ex2:hover .ex2-cta { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--color-ink); }
-    .ex2-cta .arr { transition:transform .2s ease; }
-    .ex2:hover .ex2-cta .arr { transform:translateX(3px); }
-    @media (min-width:640px){
-      .ex2 { display:block; text-align:center; padding:60px 22px 24px; margin-top:48px; border-radius:24px; box-shadow:5px 6px 0 var(--color-ink); }
-      .ex2:hover { transform:translate(2px,3px); box-shadow:3px 3px 0 var(--color-ink); }
-      .ex2-ic { position:absolute; top:-48px; left:50%; transform:translateX(-50%); width:116px; height:116px; flex:none; }
-      .ex2:hover .ex2-ic { transform:translateX(-50%) translateY(-5px) rotate(-4deg) scale(1.05); }
-      .ex2-body { text-align:center; }
-      .ex2 h3 { font-size:24px; }
-      .ex2 p { margin-top:8px; font-size:13.5px; line-height:1.75; }
-      .ex2-cta { margin-top:16px; font-size:14px; padding:8px 16px; border-radius:13px; }
-    }
-
-    /* ── Reveal on scroll ── */
-    .reveal { opacity:0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
-    .reveal.in { opacity:1; transform:none; }
-    @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; } }
-
-    /* ── Pose cross-fade ── */
-    .pose-cycle { position:relative; }
-    .pose-cycle img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .9s ease; }
-    .pose-cycle img.on { opacity:1; }
-
-    /* ── Footer hug ── */
-    .footer-hug { position:relative; overflow:hidden; background:#FFF9EE url('/images/bg/footer-night.jpg') center/cover; }
-    .footer-hug::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-      background:linear-gradient(180deg, rgba(255,249,238,.74) 0%, rgba(255,249,238,.54) 52%, rgba(255,249,238,.42) 100%); }
-    .footer-hug > * { position:relative; z-index:1; }
-    .footer-hug::after { content:""; position:absolute; bottom:0; left:0; right:0; height:6px; z-index:2; background:linear-gradient(90deg,#C9223A 0%,#D4A847 50%,#C9223A 100%); }
-    .hug-social a { display:inline-flex; width:50px; height:50px; transition:transform .25s ease; filter:drop-shadow(0 4px 8px rgba(31,24,18,.12)); }
-    .hug-social a:hover { transform: translateY(-3px) rotate(-5deg) scale(1.08); }
-    .hug-social img { width:100%; height:100%; object-fit:contain; }
-    .hug-nav a { color:var(--color-ink-soft); text-decoration:none; transition:color .18s ease; font-weight:700; }
-    .hug-nav a:hover { color:var(--color-royal); }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/home/img/bg-countryside.webp" media="(min-width:640px)" />
+  <link rel="preload" as="image" href="/home/img/bg-countryside-m.webp" media="(max-width:639.98px)" />
+  <link rel="stylesheet" href="/home/site.css" />
+  <link rel="stylesheet" href="/home/voice.css" />
+  <style>.m-only{display:none}@media (max-width:639.98px){.m-only{display:inline}.d-only{display:none}.m-bal{text-wrap:balance}}</style>
+  <style>.live-tag{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font:900 11px/1 "Noto Sans JP",sans-serif;letter-spacing:.12em;color:#C9223A}.live-tag i{width:8px;height:8px;border-radius:50%;background:#C9223A;animation:lp 1.6s ease-in-out infinite}@keyframes lp{50%{opacity:.25;transform:scale(.7)}}.live-tag[hidden]{display:none}</style>
+  <style>.hero-bg{position:absolute;inset:-5%;z-index:0;pointer-events:none;background:url('/home/img/bg-countryside.webp') center/cover no-repeat;transform-origin:62% 38%;animation:heroDrift 34s ease-in-out infinite alternate;will-change:transform;backface-visibility:hidden}.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(42% 46% at 72% 24%,rgba(255,244,205,.55),rgba(255,244,205,0) 70%);animation:heroGlow 9s ease-in-out infinite alternate}@keyframes heroDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-2%,-1.4%,0)}}@keyframes heroGlow{from{opacity:.15}to{opacity:.9}}@media (max-width:639.98px){.hero-bg{background-image:url('/home/img/bg-countryside-m.webp');animation-duration:26s}}@media (prefers-reduced-motion:reduce){.hero-bg,.hero-bg::after{animation:none}}</style>
+  <style>@media (max-width:639.98px){#top h1{font-size:39px}}</style>
 </head>
 <body class="font-jp">
 
@@ -245,26 +61,26 @@
   <header class="sticky top-0 z-50 backdrop-blur-md bg-paper/90 border-b border-line/70">
     <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-3 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-1.5 sm:gap-2.5 shrink min-w-0">
-        <img src="/images/mascot/map-japan-sm.png" alt="Vegan Oji" width="169" height="240" class="h-8 sm:h-12 w-auto shrink-0" />
+        <img src="/home/img/mascot-map-japan-sm.webp" alt="Vegan Oji" width="169" height="240" class="h-8 sm:h-12 w-auto shrink-0" />
         <span class="flex flex-col leading-none min-w-0">
           <span class="font-display text-[13px] sm:text-[19px] tracking-wide text-ink whitespace-nowrap">Japan Vegan Map</span>
           <span class="text-[9px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.18em] text-muted uppercase mt-1 whitespace-nowrap">by Vegan Oji</span>
         </span>
       </a>
       <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <a href="/" class="btn-ghost !py-2 !px-3 !text-[12px] sm:!text-[13px]" aria-label="日本語で見る">日本語</a>
+        <a href="/" class="btn-ghost !py-2 !px-3 !text-[12px] sm:!text-[13px]" lang="ja" aria-label="日本語で見る">日本語</a>
         <a href="https://maps.app.goo.gl/8tyER4M5xx1vQQni6?g_st=i" target="_blank" rel="noopener"
            class="btn-primary !py-2 !px-3 sm:!px-4 !text-[12px] sm:!text-[13px] whitespace-nowrap">
           <svg width="13" height="13"><use href="#pin"/></svg>
-          <span>View Map</span>
+          <span><span class="d-only">View </span>Map</span>
         </a>
       </div>
     </div>
   </header>
 
   <!-- ════════════════ HERO ════════════════ -->
-  <section id="top" class="relative overflow-hidden px-5 sm:px-8 pt-6 sm:pt-12 pb-10 sm:pb-16 bg-cover bg-center"
-           style="background-color:#E9E0C8; background-image:url('/images/bg/countryside.jpg');">
+  <section id="top" class="relative overflow-hidden px-5 sm:px-8 pt-6 sm:pt-12 pb-10 sm:pb-16" style="background-color:#E9E0C8;">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-veil" aria-hidden="true"></div>
 
     <div class="relative z-10 max-w-[1180px] mx-auto grid lg:grid-cols-12 gap-3 sm:gap-8 lg:gap-6 items-center">
@@ -274,19 +90,19 @@
         <h1 class="font-display display-tight text-[42px] sm:text-[68px] lg:text-[78px] text-ink">
           Japan's Largest<br/><span class="text-royal">Vegan Map</span>
         </h1>
-        <p class="mt-3 text-[13px] sm:text-[15px] tracking-[0.16em] uppercase text-muted font-bold">Eat plant-based, anywhere in Japan</p>
 
         <p class="mt-4 sm:mt-6 mx-auto lg:mx-0 max-w-[520px] text-[15px] sm:text-[17px] leading-[1.9] sm:leading-[1.95] text-ink-soft">
-          Ramen, sweets, that cozy set meal —<br class="hidden sm:block"/>
-          <span class="text-royal font-bold">every spot you can eat plant-based</span>, all on one map.<br/>
-          Start with the place around the corner.
+          <span class="d-only">Ramen, sweets, that cozy set meal.<br/>
+          <span class="text-royal font-bold">Every place you can eat plant-based</span>, all on one map.<br/></span>
+          <span class="m-only"><span class="text-royal font-bold">Plant-based places</span>, all on one map.<br/></span>
+          Start with the one around the corner!
         </p>
 
         <!-- stat -->
         <div class="mt-5 sm:mt-7 flex items-end justify-center lg:justify-start gap-3">
-          <div class="stat-num text-[58px] sm:text-[76px]">2,300<span class="text-gold">+</span></div>
+          <div class="stat-num text-[58px] sm:text-[76px]" data-live data-count="2900" data-suffix="+" data-suffix-class="text-gold">2,900<span class="text-gold">+</span></div>
           <div class="pb-2 text-left">
-            <div class="font-display text-[16px] sm:text-[18px] text-ink leading-tight">spots &amp; growing</div>
+            <div class="font-display text-[16px] sm:text-[18px] text-ink leading-tight">places listed</div><div class="live-tag" id="liveTag" hidden><i></i>LIVE</div>
           </div>
         </div>
 
@@ -296,7 +112,7 @@
             <svg width="15" height="15"><use href="#pin"/></svg>
             View the Map
           </a>
-          <a href="#submit" class="btn-gold !text-[15px] sm:!text-[16px] !px-7 !py-3.5">Add a Place</a>
+          <a href="#submit" data-vx="store" class="btn-gold !text-[15px] sm:!text-[16px] !px-7 !py-3.5">Add a Place</a>
         </div>
       </div>
 
@@ -305,43 +121,34 @@
         <div class="relative max-w-[185px] sm:max-w-[285px] lg:max-w-[400px] mx-auto">
           <!-- soft halo -->
           <div class="absolute inset-0 -z-10" style="background:radial-gradient(circle at 50% 42%, rgba(212,168,71,.26), transparent 60%);"></div>
-          <img src="/images/mascot/map-japan.png" alt="Vegan Oji holding a map of Japan" class="w-full h-auto bob drop-shadow-[0_18px_30px_rgba(31,24,18,.18)]" loading="eager"/>
+          <img src="/home/img/mascot-map-japan.webp" alt="Vegan Oji holding a map of Japan" class="w-full h-auto bob drop-shadow-[0_18px_30px_rgba(31,24,18,.18)]" loading="eager"/>
 
           <!-- floating real-food bubbles -->
-          <div class="food-pin lg floaty"  style="top:3%; left:-3%;"><img src="/images/food/ramen.jpg" alt="Vegan ramen"/></div>
-          <div class="food-pin floaty-2"   style="top:21%; right:-5%;"><img src="/images/food/sushi.jpg" alt="Vegan sushi"/></div>
-          <div class="food-pin floaty-3"   style="bottom:19%; left:-6%;"><img src="/images/food/cheesecake.jpg" alt="Vegan dessert"/></div>
-          <div class="food-pin floaty"     style="bottom:3%; right:1%; animation-delay:.5s;"><img src="/images/food/burger.jpg" alt="Vegan burger"/></div>
+          <div class="food-pin lg floaty"  style="top:3%; left:-3%;"><img src="/home/img/real/pin-ramen.webp" alt="Vegan ramen"/></div>
+          <div class="food-pin floaty-2"   style="top:21%; right:-5%;"><img src="/home/img/real/pin-sushi.webp" alt="Vegan sushi"/></div>
+          <div class="food-pin floaty-3"   style="bottom:19%; left:-6%;"><img src="/home/img/real/pin-cake.webp" alt="Vegan strawberry shortcake"/></div>
+          <div class="food-pin floaty"     style="bottom:3%; right:1%; animation-delay:.5s;"><img src="/home/img/real/pin-burger.webp" alt="Vegan burger"/></div>
         </div>
       </div>
 
     </div>
 
-    <!-- scroll hint (desktop only — mobile users scroll instinctively) -->
-    <div class="mt-8 sm:mt-12 hidden sm:flex justify-center relative z-10">
-      <a href="#discover" class="flex flex-col items-center gap-1 text-muted hover:text-royal transition-colors" aria-label="Scroll down">
-        <span class="text-[11px] tracking-[0.16em] font-bold">Scroll</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" class="bob"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
-      </a>
-    </div>
   </section>
 
   <!-- ════════════════ WHAT'S ON THE MAP ════════════════ -->
-  <section id="discover" class="px-5 sm:px-8 py-12 sm:py-24" style="background-color:#FFF9EE; background-image:linear-gradient(rgba(255,249,238,.62),rgba(255,249,238,.62)), url('/images/bg/food-doodle.jpg'); background-size:cover; background-position:center;">
+  <section id="discover" class="px-5 sm:px-8 py-12 sm:py-24" style="background-color:#FFF9EE; background-image:linear-gradient(rgba(255,249,238,.62),rgba(255,249,238,.62)), url('/home/img/bg-food-doodle.webp'); background-size:cover; background-position:center;">
     <div class="max-w-[1080px] mx-auto">
       <div class="max-w-2xl mx-auto text-center reveal">
-        <h2 class="font-display display-tight text-[32px] sm:text-[52px] text-royal">Wait — this is vegan?!</h2>
-        <p class="mt-4 text-[15px] sm:text-[18px] text-ink-soft">One bite changes everything.</p>
+        <h2 class="font-display display-tight text-[32px] sm:text-[52px] text-royal">Wait,<br class="m-only"/> this is vegan?!</h2>
         <p class="mt-6 text-[15px] sm:text-[16px] leading-[1.95] text-ink font-medium">
-          Ramen, karaage, even cheesecake.<br class="hidden sm:block"/>
-          None of it uses <span class="text-royal font-bold">meat, eggs or dairy</span>.
-          We've mapped spots like these from Hokkaido to Okinawa.
+          <span class="text-royal font-bold">No meat, eggs or dairy</span> in any of it.<br class="m-only"/>
+          Places like these, on one map,<br class="m-only"/> from Hokkaido to Okinawa.
         </p>
       </div>
 
       <!-- Auto-scroll food photo gallery (built by JS) -->
       <div class="gallery reveal mt-10 sm:mt-14">
-        <div class="gallery-track" id="food-track"></div>
+        <div class="gallery-track" id="food-track" style="animation-duration:63s"></div>
       </div>
     </div>
   </section>
@@ -350,8 +157,8 @@
   <section class="crown-bg crown-bg-paper px-5 sm:px-8 py-12 sm:py-20 text-paper" style="background:linear-gradient(135deg,#C9223A 0%,#9C1428 100%);">
     <div class="max-w-[980px] mx-auto grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 text-center reveal">
       <div>
-        <div class="font-display text-[52px] sm:text-[64px] leading-none" data-count="2300" data-suffix="+" data-suffix-class="text-gold-soft">2,300<span class="text-gold-soft">+</span></div>
-        <div class="mt-2 text-[14px] sm:text-[15px] tracking-wide opacity-90">Listings</div>
+        <div class="font-display text-[52px] sm:text-[64px] leading-none" data-live data-count="2900" data-suffix="+" data-suffix-class="text-gold-soft">2,900<span class="text-gold-soft">+</span></div>
+        <div class="mt-2 text-[14px] sm:text-[15px] tracking-wide opacity-90">Places on the map</div>
       </div>
       <div class="sm:border-x border-paper/25">
         <div class="font-display text-[52px] sm:text-[64px] leading-none" data-count="47">47</div>
@@ -368,23 +175,23 @@
   <section class="px-5 sm:px-8 py-12 sm:py-24">
     <div class="max-w-[1080px] mx-auto">
       <div class="text-center reveal">
-        <h2 class="font-display display-tight text-[30px] sm:text-[46px] text-ink">Eating is the choice closest to home.</h2>
-        <p class="mt-4 text-[15px] sm:text-[16px] text-ink-soft">One plate connects to so much more.</p>
+        <h2 class="font-display display-tight text-[30px] sm:text-[46px] text-ink">Eating is the choice<br class="m-only"/> closest to home.</h2>
+        <p class="mt-4 text-[15px] sm:text-[16px] leading-[1.95] text-ink font-medium">One plate connects<br class="m-only"/> to so much more.</p>
       </div>
 
       <div class="mt-8 sm:mt-16 grid sm:grid-cols-3 gap-3 sm:gap-7 reveal">
         <!-- 健康 -->
         <a href="https://veganoji.jp/vegan-and-health/" target="_blank" rel="noopener" class="ex2" style="--ex-grad:linear-gradient(160deg,#E55063,#C9223A); --ex-accent:#C9223A;">
-          <img class="ex2-ic" src="/images/explore/heart.png" alt=""/>
+          <img class="ex2-ic" src="/home/img/explore-heart.webp" alt=""/>
           <div class="ex2-body">
             <h3 class="font-display">Body</h3>
             <p>Good for you, inside out.</p>
-            <span class="ex2-cta">Vegan &amp; you <svg class="arr" width="13" height="13"><use href="#arrow"/></svg></span>
+            <span class="ex2-cta">Vegan &amp; health <svg class="arr" width="13" height="13"><use href="#arrow"/></svg></span>
           </div>
         </a>
         <!-- 地球 -->
         <a href="https://veganoji.jp/vegan-and-earth/" target="_blank" rel="noopener" class="ex2" style="--ex-grad:linear-gradient(160deg,#6C9560,#3F6A3A); --ex-accent:#3F6A3A;">
-          <img class="ex2-ic" src="/images/explore/earth.png" alt=""/>
+          <img class="ex2-ic" src="/home/img/explore-earth.webp" alt=""/>
           <div class="ex2-body">
             <h3 class="font-display">Planet</h3>
             <p>Kinder to the planet.</p>
@@ -393,38 +200,13 @@
         </a>
         <!-- 海 -->
         <a href="https://veganoji.jp/fish-and-life/" target="_blank" rel="noopener" class="ex2" style="--ex-grad:linear-gradient(160deg,#2B7AB0,#16465F); --ex-accent:#1F6F94;">
-          <img class="ex2-ic" src="/images/explore/fish.png" alt=""/>
+          <img class="ex2-ic" src="/home/img/explore-fish.webp" alt=""/>
           <div class="ex2-body">
             <h3 class="font-display">Ocean</h3>
-            <p>The ocean &amp; its fish.</p>
+            <p>The ocean and its fish.</p>
             <span class="ex2-cta">Vegan &amp; the ocean <svg class="arr" width="13" height="13"><use href="#arrow"/></svg></span>
           </div>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════ SUBMIT A PLACE ════════════════ -->
-  <section id="submit" class="px-5 sm:px-8 py-12 sm:py-24">
-    <div class="max-w-[960px] mx-auto">
-      <div class="rounded-[32px] bg-cream p-8 sm:p-12 grid sm:grid-cols-[auto_1fr] gap-7 sm:gap-10 items-center reveal"
-           style="border:2.5px solid #1F1812; box-shadow:6px 8px 0 #1F1812;">
-        <div class="flex justify-center">
-          <img src="/images/oji/oji_idea.png" alt="" class="w-32 sm:w-40 h-auto object-contain bob" loading="lazy"/>
-        </div>
-        <div class="text-center sm:text-left">
-          <h2 class="font-display display-tight text-[26px] sm:text-[38px] text-ink">Put your favorite spot<br class="hidden sm:block"/> on the map.</h2>
-          <p class="mt-4 text-[15px] sm:text-[16px] leading-[1.9] text-ink-soft">
-            Found a vegan-friendly gem? Tell us about it.
-            Your discovery becomes someone else's next great meal.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-3 justify-center sm:justify-start">
-            <a href="https://forms.monday.com/forms/embed/ae7ddb21cdeb1544ff69794ebe9646c2?r=use1" target="_blank" rel="noopener" class="btn-primary !text-[15px] sm:!text-[16px] !px-7 !py-3.5">
-              Add a Place
-              <svg width="14" height="14"><use href="#arrow"/></svg>
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -436,20 +218,20 @@
         <h2 class="font-display display-tight text-[28px] sm:text-[40px] text-ink">Vegan Oji</h2>
         <p class="mt-2 text-[13px] tracking-[0.14em] text-muted font-bold">Alex Derycz</p>
         <p class="mt-5 text-[15px] sm:text-[16px] leading-[2] text-ink-soft">
-          A model and TV personality on a mission to make Japan the <span class="text-royal font-bold">most vegan-friendly country in the world</span>,
-          sharing vegan &amp; SDGs ideas in a way that's <span class="font-bold">fun, tasty and easy to get</span>.
-          He founded Vegan Oji Inc. in 2021 — and this map is part of that mission.
+          A model and TV personality on a mission to make <span class="text-royal font-bold">Japan the most vegan-friendly country in the world</span>,
+          sharing vegan and SDGs ideas in a way that is <span class="font-bold">fun, tasty and easy to get</span>.
+          He founded Vegan Oji Inc. in 2021, and this map is part of that mission.
         </p>
         <div class="mt-7 flex flex-wrap gap-3 justify-center sm:justify-start">
           <a href="https://veganoji.jp/" target="_blank" rel="noopener" class="btn-ghost !text-[14px] sm:!text-[15px]">Visit Oji's site</a>
-          <a href="https://veganoji.jp/en/#donate" target="_blank" rel="noopener" class="btn-gold !text-[14px] sm:!text-[15px]">
+          <a href="#support" data-vx="support" class="btn-gold !text-[14px] sm:!text-[15px]">
             <svg width="14" height="14" class="text-ink"><use href="#heart"/></svg>
             Support the mission
           </a>
         </div>
       </div>
       <div class="flex justify-center order-1 sm:order-2">
-        <img src="/images/oji/oji_welcoming.png" alt="Vegan Oji" class="w-44 sm:w-56 h-auto object-contain bob drop-shadow-[0_14px_24px_rgba(31,24,18,.18)]" loading="lazy"/>
+        <img src="/home/img/oji-oji_welcoming.webp" alt="Vegan Oji" class="w-44 sm:w-56 h-auto object-contain bob drop-shadow-[0_14px_24px_rgba(31,24,18,.18)]" loading="lazy"/>
       </div>
     </div>
   </section>
@@ -457,31 +239,31 @@
   <!-- ════════════════ FOOTER ════════════════ -->
   <footer class="footer-hug px-5 sm:px-8 pt-16 pb-10">
     <div class="max-w-[800px] mx-auto flex flex-col items-center text-center gap-6">
-      <img src="/images/oji/oji_sleeping_cloud.png" alt="Vegan Oji" class="w-56 sm:w-72 h-auto bob" loading="lazy"/>
+      <img src="/home/img/oji-oji_sleeping_cloud.webp" alt="Vegan Oji" class="w-56 sm:w-72 h-auto bob" loading="lazy"/>
       <div>
         <div class="font-display text-[64px] sm:text-[84px] text-royal leading-none" style="letter-spacing:-0.04em;">See you!</div>
-        <div class="mt-2 text-[15px] sm:text-[16px] text-ink-soft font-medium">Let's meet on the map. ♡</div>
+        <div class="mt-2 text-[15px] sm:text-[16px] text-ink-soft font-medium">Let's meet on the map ♡</div>
       </div>
 
       <div class="flex flex-wrap gap-3 justify-center">
         <a href="https://maps.app.goo.gl/8tyER4M5xx1vQQni6?g_st=i" target="_blank" rel="noopener" class="btn-primary !text-[15px]">
-          <svg width="14" height="14"><use href="#pin"/></svg> View Map
+          <svg width="14" height="14"><use href="#pin"/></svg> View the Map
         </a>
-        <a href="#submit" class="btn-ghost !text-[15px]">Add a Place</a>
+        <a href="#submit" data-vx="store" class="btn-ghost !text-[15px]">Add a Place</a>
       </div>
 
       <div class="hug-social flex gap-3 justify-center mt-1">
-        <a href="https://instagram.com/veganoji" target="_blank" rel="noopener" aria-label="Instagram"><img src="/images/social/ig.png" alt=""/></a>
-        <a href="https://x.com/VeganOji" target="_blank" rel="noopener" aria-label="X"><img src="/images/social/x.png" alt=""/></a>
-        <a href="https://www.youtube.com/@veganoji" target="_blank" rel="noopener" aria-label="YouTube"><img src="/images/social/yt.png" alt=""/></a>
-        <a href="https://www.tiktok.com/@veganoji" target="_blank" rel="noopener" aria-label="TikTok"><img src="/images/social/tt.png" alt=""/></a>
-        <a href="https://www.linkedin.com/in/vegan-oji-alex-derycz/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/images/social/li.png" alt=""/></a>
+        <a href="https://instagram.com/veganoji" target="_blank" rel="noopener" aria-label="Instagram"><img src="/home/img/social-ig.webp" alt=""/></a>
+        <a href="https://x.com/VeganOji" target="_blank" rel="noopener" aria-label="X"><img src="/home/img/social-x.webp" alt=""/></a>
+        <a href="https://www.youtube.com/@veganoji" target="_blank" rel="noopener" aria-label="YouTube"><img src="/home/img/social-yt.webp" alt=""/></a>
+        <a href="https://www.tiktok.com/@veganoji" target="_blank" rel="noopener" aria-label="TikTok"><img src="/home/img/social-tt.webp" alt=""/></a>
+        <a href="https://www.linkedin.com/in/vegan-oji-alex-derycz/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="/home/img/social-li.webp" alt=""/></a>
       </div>
 
-      <nav class="hug-nav flex flex-wrap justify-center gap-x-6 gap-y-2 mt-2 text-[14px]" aria-label="Footer navigation">
+      <nav class="hug-nav flex flex-wrap justify-center gap-x-6 gap-y-2 mt-2 text-[14px]" aria-label="Footer">
         <a href="https://maps.app.goo.gl/8tyER4M5xx1vQQni6?g_st=i" target="_blank" rel="noopener">Map</a>
         <a href="#discover">Menu</a>
-        <a href="#submit">Add a place</a>
+        <a href="#submit" data-vx="store">Add a place</a>
         <a href="https://veganoji.jp/vegan-and-health/" target="_blank" rel="noopener">Body</a>
         <a href="https://veganoji.jp/vegan-and-earth/" target="_blank" rel="noopener">Planet</a>
         <a href="https://veganoji.jp/fish-and-life/" target="_blank" rel="noopener">Ocean</a>
@@ -512,8 +294,14 @@
       });
     });
 
+    // Live count: pins on the Google list right now (/data/home.json on_map). Until that field exists the static 2,900+ shows.
+    var liveReady = fetch('/data/home.json').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.on_map) return;
+      document.querySelectorAll('[data-live]').forEach(function (el) { el.setAttribute('data-count', d.on_map); el.removeAttribute('data-suffix'); });
+      var t = document.getElementById('liveTag'); if (t) t.hidden = false;
+    }).catch(function () {});
     // Count-up animation for the red stat band (fires when scrolled into view)
-    (function () {
+    liveReady.then(function () {
       var nums = document.querySelectorAll('[data-count]');
       if (!nums.length) return;
       function render(el, v) {
@@ -527,11 +315,11 @@
       function animate(el) {
         var from = parseFloat(el.getAttribute('data-from') || '0');
         var to = parseFloat(el.getAttribute('data-count'));
-        var dur = 1500, start = null;
+        var dur = 3600, start = null; // fast start, long slow finish
         function step(ts) {
           if (start === null) start = ts;
           var p = Math.min((ts - start) / dur, 1);
-          var e = 1 - Math.pow(1 - p, 3); // easeOutCubic
+          var e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p); // easeOutExpo
           render(el, from + (to - from) * e);
           if (p < 1) requestAnimationFrame(step);
         }
@@ -548,26 +336,30 @@
         es.forEach(function (en) { if (en.isIntersecting) { animate(en.target); io.unobserve(en.target); } });
       }, { threshold: 0.5 });
       nums.forEach(function (n) { io.observe(n); });
-    })();
+    });
 
     // Food photo gallery — auto-scroll marquee of real vegan dishes
     (function () {
       var track = document.getElementById('food-track');
       if (!track) return;
       var FOOD = [
-        { slug: 'ramen',      name: 'Ramen',      e: '🍜' },
-        { slug: 'karaage',    name: 'Karaage',      e: '🍗' },
-        { slug: 'gyoza',      name: 'Gyoza',          e: '🥟' },
-        { slug: 'curry',      name: 'Curry',        e: '🍛' },
-        { slug: 'sushi',      name: 'Sushi',        e: '🍣' },
-        { slug: 'burger',     name: 'Burger',      e: '🍔' },
-        { slug: 'cheesecake', name: 'Cheesecake',  e: '🍰' },
-        { slug: 'bowl',       name: 'Buddha Bowl',  e: '🥗' }
+        { slug: 'ramen',       name: 'Ramen',          e: '🍜' },
+        { slug: 'cake',        name: 'Strawberry shortcake', e: '🍰' },
+        { slug: 'gyoza',       name: 'Gyoza',          e: '🥟' },
+        { slug: 'burger',      name: 'Burger',         e: '🍔' },
+        { slug: 'sushi',       name: 'Sushi',          e: '🍣' },
+        { slug: 'pancake',     name: 'Pancakes',       e: '🥞' },
+        { slug: 'curry',       name: 'Curry',          e: '🍛' },
+        { slug: 'pizza',       name: 'Pizza',          e: '🍕' },
+        { slug: 'okonomiyaki', name: 'Okonomiyaki',    e: '🥢' },
+        { slug: 'parfait',     name: 'Parfait',        e: '🍨' },
+        { slug: 'takoyaki',    name: 'Takoyaki',       e: '🐙' },
+        { slug: 'teishoku',    name: 'Set meal',       e: '🍱' }
       ];
       function makeItem(f) {
         var item = document.createElement('div'); item.className = 'gallery-item';
         var img = document.createElement('img'); img.className = 'ph';
-        img.src = '/images/food/' + f.slug + '.jpg'; img.alt = f.name; img.loading = 'lazy';
+        img.src = '/home/img/real/' + f.slug + '.webp'; img.alt = f.name; img.loading = 'lazy';
         img.onerror = function () {
           var d = document.createElement('div'); d.className = 'ph';
           d.style.cssText = 'display:flex;align-items:center;justify-content:center;font-size:54px;';
@@ -580,5 +372,6 @@
       FOOD.concat(FOOD).forEach(function (f) { track.appendChild(makeItem(f)); });
     })();
   </script>
+  <script src="/home/voice.js" defer></script>
 </body>
 </html>
