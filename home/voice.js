@@ -24,12 +24,7 @@
   var MAP_PREVIEW = /[?&]maps=1\b/.test(location.search);
   var MAPS_ON = !!MAP_FULL || MAP_PREVIEW;
   var isMapLink = function (href) { return /^https:\/\/maps\.app\.goo\.gl\/8tyER4M5xx1vQQni6/.test(href || ''); };
-  var counts = { full: '560+', all: '2,900+' };
-  try {
-    fetch('/data/home.json').then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.full > 100) counts.full = (Math.floor(d.full / 10) * 10).toLocaleString('en-US') + '+';
-    }).catch(function () {});
-  } catch (e) {}
+  var counts = { full: '500+', all: '2,900+' };   // full = expected size of 完全ヴィーガンのお店 when finished (265 of 541 checked, 95% kept, 11/29)
 
   var T = EN ? {
     fab: 'Tell the Prince',
@@ -76,13 +71,8 @@
     supNote: 'Payment opens on a secure Stripe page. Monthly support can be stopped any time.',
     perMonth: '/mo',
     mapTitle: 'Which map?',
-    mapSub: 'Pick the one that fits your trip.',
     mapFull: '100% vegan only',
-    mapFullSub: 'No meat, eggs or dairy at all',
-    mapAll: 'Everything with vegan options',
-    mapAllSub: 'Including vegan dishes at regular places',
-    mapSoon: 'Coming in December',
-    mapNote: 'Both open in Google Maps. Save the list to find it anytime.'
+    mapAll: 'Everything with vegan options'
   } : {
     fab: '王子に教える',
     title: '王子に教えて！',
@@ -128,13 +118,8 @@
     supNote: 'お支払いはStripeの安全なページで行います。毎月の応援はいつでも止められます。',
     perMonth: '／月',
     mapTitle: 'どっちのマップを見る？',
-    mapSub: 'ふたつのマップから選べます。',
     mapFull: '完全ヴィーガンのお店だけ',
-    mapFullSub: 'お肉・卵・乳製品をいっさい使わない',
-    mapAll: 'ヴィーガンメニューがあるお店も',
-    mapAllSub: 'ふつうのお店のヴィーガンメニューまで',
-    mapSoon: '12月公開予定',
-    mapNote: 'どちらもGoogleマップで開きます。リストを保存しておくと、いつでも見られます。'
+    mapAll: 'ヴィーガンメニューがあるお店も'
   };
 
   var fab, wrap, body, lastFocus, view = 'menu', closeTimer = null, busy = false;
@@ -240,7 +225,9 @@
     var img = wrap.querySelector('.vx-head img');
     img.src = IMG + (map ? 'mascot-map-japan-sm.webp' : 'oji-writing.webp');
     wrap.querySelector('.vx-title').textContent = map ? T.mapTitle : T.title;
-    wrap.querySelector('.vx-sub').textContent = map ? T.mapSub : T.sub;
+    var sub = wrap.querySelector('.vx-sub');
+    sub.textContent = map ? '' : T.sub;
+    sub.hidden = !!map;
     wrap.querySelector('.vx-card').classList.toggle('vx-mapcard', !!map);
   }
 
@@ -253,13 +240,13 @@
       var tile = function (cls, href, icon, title, sub, n, soon) {
         return (soon ? '<div class="vx-map ' + cls + ' vx-soon" aria-disabled="true">' : '<a class="vx-map ' + cls + '" href="' + href + '" target="_blank" rel="noopener">') +
           '<span class="vx-mapicon" aria-hidden="true">' + icon + '</span>' +
-          '<span class="vx-maptext"><b>' + title + '</b><span>' + sub + '</span></span>' +
-          '<em class="vx-mapn">' + (soon ? T.mapSoon : n) + '</em>' + (soon ? '</div>' : '</a>');
+          '<span class="vx-maptext"><b>' + title + '</b></span>' +
+          '<em class="vx-mapn">' + n + '</em>' + (soon ? '</div>' : '</a>');
       };
       h = '<div class="vx-maps">' +
-        tile('vx-map-full', MAP_FULL, '🌿', T.mapFull, T.mapFullSub, counts.full, !MAP_FULL) +
-        tile('vx-map-all', MAP_ALL, '🌱', T.mapAll, T.mapAllSub, counts.all, false) +
-        '</div><p class="vx-note">' + T.mapNote + '</p>';
+        tile('vx-map-full', MAP_FULL, '🌿', T.mapFull, '', counts.full, !MAP_FULL) +
+        tile('vx-map-all', MAP_ALL, '🌱', T.mapAll, '', counts.all, false) +
+        '</div>';
     } else if (to === 'menu') {
       h = '<div class="vx-tiles">' + T.tiles.map(function (t) {
         return '<button type="button" class="vx-tile' + (t[0] === 'support' ? ' vx-gold' : '') + '" data-go="' + t[0] + '">' +

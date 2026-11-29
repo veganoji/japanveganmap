@@ -135,10 +135,9 @@ fieldset.vx-f{border:0;margin:0;padding:0;min-width:0}
 .vx-maptext span{font-size:14px;line-height:1.45;color:#4a3b2b;font-weight:500}
 .vx-mapn{flex:none;font-style:normal;font-weight:900;font-size:22px;color:#C9223A;letter-spacing:.01em}
 .vx-soon{opacity:.72;cursor:default}
-.vx-soon .vx-mapn{font-size:13px;line-height:1.3;background:#1F1812;color:#FFF9EE;border-radius:999px;padding:6px 10px;white-space:nowrap}
 .vx-soon::after{display:none}
 @keyframes vx-pop{from{opacity:0;transform:translateY(26px) scale(.92)}}
 @keyframes vx-shine{0%,70%{left:-60%}100%{left:130%}}
 @keyframes vx-wiggle{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-10deg) scale(1.08)}95%{transform:rotate(8deg) scale(1.08)}}
-@media (max-width:639.98px){.vx-map{flex-wrap:wrap;row-gap:6px}.vx-maptext{flex:1 1 calc(100% - 70px)}.vx-maptext b{font-size:18px}.vx-mapicon{width:52px;height:52px;font-size:27px}.vx-mapn{margin-left:66px;font-size:20px}.vx-soon .vx-mapn{font-size:13px}}
+@media (max-width:639.98px){.vx-map{gap:12px;padding:14px 14px 14px 12px}.vx-maptext b{font-size:18px}.vx-mapicon{width:52px;height:52px;font-size:27px}.vx-mapn{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.vx-map,.vx-map::after,.vx-mapicon,.vx-mapcard .vx-head img{animation:none}}
