@@ -1,7 +1,10 @@
 /* "Tell the prince": one floating button and one pop-up for
    adding a place, fixing a listing, feedback and support.
    Language follows <html lang>. Opens from the button, from any link to #submit / #fix / #feedback / #support,
-   and from any element with data-vx="store|fix|feedback|support". Sends to /api/voice. */
+   and from any element with data-vx="store|fix|feedback|support". Sends to /api/voice.
+   Map chooser (Alex 11/29): every link to the Google Maps list, and #map, opens a choice between the 100% vegan map
+   and the full map — ON once MAP_FULL holds the public link of 「完全ヴィーガンのお店」 (until then the links open the
+   full map as before). Preview before that: add ?maps=1 to the page address. */
 (function () {
   'use strict';
   if (window.__vx) return;
@@ -15,7 +18,18 @@
     m3000: 'https://buy.stripe.com/eVq7sKa2maEH8tRaKvao80f',
     once: 'https://buy.stripe.com/dR6dUpfOzbApa4M5kp'
   };
-  var HASH = { '#submit': 'store', '#fix': 'fix', '#feedback': 'feedback', '#support': 'support' };
+  var HASH = { '#submit': 'store', '#fix': 'fix', '#feedback': 'feedback', '#support': 'support', '#map': 'map' };
+  var MAP_ALL = 'https://maps.app.goo.gl/8tyER4M5xx1vQQni6?g_st=i';   // ビーガン王子のマップ (everything)
+  var MAP_FULL = '';                                                   // 完全ヴィーガンのお店: set when the list is public
+  var MAP_PREVIEW = /[?&]maps=1\b/.test(location.search);
+  var MAPS_ON = !!MAP_FULL || MAP_PREVIEW;
+  var isMapLink = function (href) { return /^https:\/\/maps\.app\.goo\.gl\/8tyER4M5xx1vQQni6/.test(href || ''); };
+  var counts = { full: '560+', all: '2,900+' };
+  try {
+    fetch('/data/home.json').then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.full > 100) counts.full = (Math.floor(d.full / 10) * 10).toLocaleString('en-US') + '+';
+    }).catch(function () {});
+  } catch (e) {}
 
   var T = EN ? {
     fab: 'Tell the Prince',
@@ -60,7 +74,15 @@
     supMonthly: 'Every month',
     supOnce: 'One time, any amount',
     supNote: 'Payment opens on a secure Stripe page. Monthly support can be stopped any time.',
-    perMonth: '/mo'
+    perMonth: '/mo',
+    mapTitle: 'Which map?',
+    mapSub: 'Pick the one that fits your trip.',
+    mapFull: '100% vegan only',
+    mapFullSub: 'No meat, eggs or dairy at all',
+    mapAll: 'Everything with vegan options',
+    mapAllSub: 'Including vegan dishes at regular places',
+    mapSoon: 'Coming in December',
+    mapNote: 'Both open in Google Maps. Save the list to find it anytime.'
   } : {
     fab: '王子に教える',
     title: '王子に教えて！',
@@ -104,7 +126,15 @@
     supMonthly: '毎月の応援',
     supOnce: '1回だけ応援する（金額は自由）',
     supNote: 'お支払いはStripeの安全なページで行います。毎月の応援はいつでも止められます。',
-    perMonth: '／月'
+    perMonth: '／月',
+    mapTitle: 'どっちのマップを見る？',
+    mapSub: 'ふたつのマップから選べます。',
+    mapFull: '完全ヴィーガンのお店だけ',
+    mapFullSub: 'お肉・卵・乳製品をいっさい使わない',
+    mapAll: 'ヴィーガンメニューがあるお店も',
+    mapAllSub: 'ふつうのお店のヴィーガンメニューまで',
+    mapSoon: '12月公開予定',
+    mapNote: 'どちらもGoogleマップで開きます。リストを保存しておくと、いつでも見られます。'
   };
 
   var fab, wrap, body, lastFocus, view = 'menu', closeTimer = null, busy = false;
@@ -206,11 +236,31 @@
     return '<button type="button" class="vx-back" data-go="menu">← ' + T.back + '</button>';
   }
 
+  function head(map) {
+    var img = wrap.querySelector('.vx-head img');
+    img.src = IMG + (map ? 'mascot-map-japan-sm.webp' : 'oji-writing.webp');
+    wrap.querySelector('.vx-title').textContent = map ? T.mapTitle : T.title;
+    wrap.querySelector('.vx-sub').textContent = map ? T.mapSub : T.sub;
+    wrap.querySelector('.vx-card').classList.toggle('vx-mapcard', !!map);
+  }
+
   function show(to, opts) {
     view = to;
     opts = opts || {};
+    head(to === 'map');
     var h = '';
-    if (to === 'menu') {
+    if (to === 'map') {
+      var tile = function (cls, href, icon, title, sub, n, soon) {
+        return (soon ? '<div class="vx-map ' + cls + ' vx-soon" aria-disabled="true">' : '<a class="vx-map ' + cls + '" href="' + href + '" target="_blank" rel="noopener">') +
+          '<span class="vx-mapicon" aria-hidden="true">' + icon + '</span>' +
+          '<span class="vx-maptext"><b>' + title + '</b><span>' + sub + '</span></span>' +
+          '<em class="vx-mapn">' + (soon ? T.mapSoon : n) + '</em>' + (soon ? '</div>' : '</a>');
+      };
+      h = '<div class="vx-maps">' +
+        tile('vx-map-full', MAP_FULL, '🌿', T.mapFull, T.mapFullSub, counts.full, !MAP_FULL) +
+        tile('vx-map-all', MAP_ALL, '🌱', T.mapAll, T.mapAllSub, counts.all, false) +
+        '</div><p class="vx-note">' + T.mapNote + '</p>';
+    } else if (to === 'menu') {
       h = '<div class="vx-tiles">' + T.tiles.map(function (t) {
         return '<button type="button" class="vx-tile' + (t[0] === 'support' ? ' vx-gold' : '') + '" data-go="' + t[0] + '">' +
           '<i aria-hidden="true">' + t[1] + '</i><b>' + t[2] + '</b><span>' + t[3] + '</span></button>';
@@ -296,7 +346,9 @@
     var t = e.target && e.target.closest ? e.target.closest('[data-go],[data-vx],a[href]') : null;
     if (!t) return;
     if (t.hasAttribute('data-go') && wrap && wrap.contains(t)) { show(t.getAttribute('data-go')); return; }
+    if (wrap && wrap.contains(t) && t.classList.contains('vx-map')) { setTimeout(close, 300); return; }   // map opened in a new tab
     var to = t.getAttribute('data-vx');
+    if (!to && t.tagName === 'A' && MAPS_ON && isMapLink(t.getAttribute('href'))) to = 'map';
     if (!to && t.tagName === 'A') {
       var href = t.getAttribute('href') || '';
       var i = href.indexOf('#');
@@ -305,6 +357,7 @@
       if (path && path !== location.pathname) return; // a link to another page: let it go there
       to = HASH[href.slice(i)];
     }
+    if (to === 'map' && !MAPS_ON) return;   // chooser not on yet: the link opens the full map as before
     if (!to) return;
     e.preventDefault();
     open(to, { name: t.getAttribute('data-vx-name') || '' });
@@ -317,6 +370,7 @@
     var to = m && HASH[m[1]];
     var name = '';
     if (m && m[2]) { try { name = decodeURIComponent(m[2]).slice(0, 120); } catch (e) {} }
+    if (to === 'map' && !MAPS_ON) { location.replace(MAP_ALL); return; }   // links page → #map before the chooser is on
     if (to) setTimeout(function () { open(to, { name: name }); }, 350);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
