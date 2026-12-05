@@ -20,11 +20,11 @@
   };
   var HASH = { '#submit': 'store', '#fix': 'fix', '#feedback': 'feedback', '#support': 'support', '#map': 'map' };
   var MAP_ALL = 'https://maps.app.goo.gl/8tyER4M5xx1vQQni6?g_st=i';   // ビーガン王子のマップ (everything)
-  var MAP_FULL = '';                                                   // 完全ヴィーガンのお店: set when the list is public
+  var MAP_FULL = 'https://maps.app.goo.gl/9n8NnfwxajNx6abX9';         // 完全ヴィーガンのお店 (100% VEGAN), public since 12/5
   var MAP_PREVIEW = /[?&]maps=1\b/.test(location.search);
   var MAPS_ON = !!MAP_FULL || MAP_PREVIEW;
   var isMapLink = function (href) { return /^https:\/\/maps\.app\.goo\.gl\/8tyER4M5xx1vQQni6/.test(href || ''); };
-  var counts = { full: '500+', all: '2,900+' };   // full = expected size of 完全ヴィーガンのお店 when finished (265 of 541 checked, 95% kept, 11/29)
+  var counts = { full: '500+', all: '3,000+' };   // 12/5: 100% list 506 places, everything map 3,136
 
   var T = EN ? {
     fab: 'Tell the Prince',

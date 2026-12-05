@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="No3TsaDeq0qSFKsd2VZ9HFZgt0SkjN4EW-fR0NZjrmE" />
   <title>Japan Vegan Map · Eat Vegan Anywhere in Japan</title>
-  <meta name="description" content="From Hokkaido to Okinawa: 2,900+ vegan-friendly restaurants, cafés and shops on Japan's largest vegan map. Plan your trip and eat plant-based anywhere, with Vegan Oji." />
+  <meta name="description" content="From Hokkaido to Okinawa: 3,000+ vegan-friendly restaurants, cafés and shops on Japan's largest vegan map. Plan your trip and eat plant-based anywhere, with Vegan Oji." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://veganmapjapan.org/en/" />
   <link rel="alternate" hreflang="ja" href="https://veganmapjapan.org/" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:title" content="Japan Vegan Map" />
-  <meta property="og:description" content="Japan's largest vegan map. 2,900+ vegan-friendly places, all on one map." />
+  <meta property="og:description" content="Japan's largest vegan map. 3,000+ vegan-friendly places, all on one map." />
   <meta property="og:url" content="https://veganmapjapan.org/en/" />
   <meta property="og:image" content="https://veganmapjapan.org/images/social/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -27,7 +27,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Japan Vegan Map" />
-  <meta name="twitter:description" content="Japan's largest vegan map. 2,900+ vegan-friendly places, all on one map." />
+  <meta name="twitter:description" content="Japan's largest vegan map. 3,000+ vegan-friendly places, all on one map." />
   <meta name="twitter:image" content="https://veganmapjapan.org/images/social/og-cover.jpg" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
@@ -100,7 +100,7 @@
 
         <!-- stat -->
         <div class="mt-5 sm:mt-7 flex items-end justify-center lg:justify-start gap-3">
-          <div class="stat-num text-[58px] sm:text-[76px]" data-live data-count="2900" data-suffix="+" data-suffix-class="text-gold">2,900<span class="text-gold">+</span></div>
+          <div class="stat-num text-[58px] sm:text-[76px]" data-live data-count="3000" data-suffix="+" data-suffix-class="text-gold">3,000<span class="text-gold">+</span></div>
           <div class="pb-2 text-left">
             <div class="font-display text-[16px] sm:text-[18px] text-ink leading-tight">places listed</div><div class="live-tag" id="liveTag" hidden><i></i>LIVE</div>
           </div>
@@ -157,7 +157,7 @@
   <section class="crown-bg crown-bg-paper px-5 sm:px-8 py-12 sm:py-20 text-paper" style="background:linear-gradient(135deg,#C9223A 0%,#9C1428 100%);">
     <div class="max-w-[980px] mx-auto grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 text-center reveal">
       <div>
-        <div class="font-display text-[52px] sm:text-[64px] leading-none" data-live data-count="2900" data-suffix="+" data-suffix-class="text-gold-soft">2,900<span class="text-gold-soft">+</span></div>
+        <div class="font-display text-[52px] sm:text-[64px] leading-none" data-live data-count="3000" data-suffix="+" data-suffix-class="text-gold-soft">3,000<span class="text-gold-soft">+</span></div>
         <div class="mt-2 text-[14px] sm:text-[15px] tracking-wide opacity-90">Places on the map</div>
       </div>
       <div class="sm:border-x border-paper/25">
@@ -294,7 +294,7 @@
       });
     });
 
-    // Live count: pins on the Google list right now (/data/home.json on_map). Until that field exists the static 2,900+ shows.
+    // Live count: pins on the Google list right now (/data/home.json on_map). Until that field exists the static 3,000+ shows.
     var liveReady = fetch('/data/home.json').then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.on_map) return;
       document.querySelectorAll('[data-live]').forEach(function (el) { el.setAttribute('data-count', d.on_map); el.removeAttribute('data-suffix'); });
